@@ -148,10 +148,10 @@ export function Navbar() {
 
               {/* Instagram Link with Authentic Gradient Logo */}
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/freelancexpress_/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="ATLANTA Instagram Profile"
+                aria-label="Follow freelanceXpress on Instagram"
                 className="p-1.5 sm:p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-pink-500/40 transition-all cursor-pointer flex items-center justify-center hover:scale-105 shadow-sm shrink-0"
               >
                 <InstagramGradientIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-sm" />
@@ -285,10 +285,10 @@ export function Navbar() {
 
             <div className="flex items-center justify-center gap-4 py-1">
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/freelancexpress_/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-slate-300 hover:text-white text-xs font-sans font-medium"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-slate-300 hover:text-white text-xs font-sans font-medium hover:border-[#C17B58]/50 transition-colors"
               >
                 <InstagramGradientIcon className="w-4 h-4 rounded-sm" />
                 <span>Follow on Instagram</span>

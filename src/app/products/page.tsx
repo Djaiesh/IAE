@@ -130,7 +130,7 @@ export default function ProductsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search origin, grade, or name..."
-                className="w-full pl-11 pr-5 py-2.5 bg-navy border border-white/15 rounded-full text-xs text-cream placeholder-foam/40 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron transition-colors font-sans min-h-[44px]"
+                className="w-full pl-11 pr-5 py-2.5 bg-navy border border-white/15 rounded-full text-base sm:text-xs text-cream placeholder-foam/40 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron transition-colors font-sans min-h-[44px]"
               />
             </div>
           </div>

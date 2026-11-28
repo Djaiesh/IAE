@@ -89,7 +89,7 @@ export function Footer() {
                   placeholder={t("section.newsletterPlaceholder", "Enter corporate email...")}
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="w-full bg-[#0E333C] border border-[#B8D0CE]/25 rounded-full px-4 py-2.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                  className="w-full bg-[#0E333C] border border-[#B8D0CE]/25 rounded-full px-4 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
                 />
                 <button
                   type="submit"
@@ -214,8 +214,20 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
           <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}</span>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-right">
-            <span className="text-slate-400 text-[11px] leading-relaxed">
-              Built by <strong translate="no" className="notranslate text-[#C17B58] font-semibold">freelanceXpress</strong> — Empowering Global Commerce with High-Performance Digital Solutions
+            <span className="text-slate-400 text-[11px] leading-relaxed flex items-center gap-1.5 flex-wrap justify-center sm:justify-end">
+              <span>Built by</span>
+              <a
+                href="https://www.instagram.com/freelancexpress_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                translate="no"
+                className="notranslate inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C17B58]/15 hover:bg-[#C17B58]/25 border border-[#C17B58]/40 hover:border-[#C17B58] text-[#C17B58] hover:text-white font-semibold transition-all shadow-sm hover:scale-105 active:scale-95 group cursor-pointer"
+                aria-label="Visit freelanceXpress on Instagram"
+              >
+                <span>freelanceXpress</span>
+                <span className="text-[10px] opacity-70 group-hover:opacity-100 transition-opacity">↗</span>
+              </a>
+              <span className="hidden md:inline">— Empowering Global Commerce with High-Performance Digital Solutions</span>
             </span>
             <button
               onClick={scrollToTop}
