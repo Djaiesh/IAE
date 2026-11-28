@@ -7,7 +7,7 @@ export function EntryLoader() {
   const [visible, setVisible] = useState(true);
   const [fadingOut, setFadingOut] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string>("/video/entry_video_horizontal.mp4");
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasStartedRef = useRef(false);
@@ -19,7 +19,6 @@ export function EntryLoader() {
     try {
       window.dispatchEvent(new CustomEvent("atlanta_intro_complete"));
       window.dispatchEvent(new CustomEvent("jilo_intro_complete"));
-      sessionStorage.setItem("atlanta_intro_seen", "true");
     } catch {}
 
     setTimeout(() => {
@@ -29,13 +28,6 @@ export function EntryLoader() {
 
   // Determine horizontal vs vertical entry video immediately upon client mount
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("atlanta_intro_seen") === "true") {
-        setVisible(false);
-        return;
-      }
-    } catch {}
-
     const isMobile =
       typeof window !== "undefined"
         ? window.matchMedia("(max-width: 767px)").matches || window.innerWidth < 768
@@ -160,7 +152,7 @@ export function EntryLoader() {
       onClick={handleContainerClick}
       onTouchStart={autoplayBlocked ? handleContainerClick : undefined}
       className={cn(
-        "fixed inset-0 z-[99999] select-none transition-opacity duration-700 ease-out bg-[#061820] cursor-pointer",
+        "fixed inset-0 z-[100050] select-none transition-opacity duration-700 ease-out bg-[#061820] cursor-pointer",
         fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       )}
     >
@@ -179,10 +171,7 @@ export function EntryLoader() {
             console.warn("[EntryLoader] Video error:", e);
             dismissLoader();
           }}
-          className={cn(
-            "w-full h-full object-cover object-center transition-opacity duration-700 ease-in",
-            isPlaying ? "opacity-100 scale-[1.01]" : "opacity-0 scale-100"
-          )}
+          className="w-full h-full object-cover object-center opacity-100 scale-[1.01] transition-opacity duration-700 ease-in"
           {...({
             "webkit-playsinline": "true",
             "x5-playsinline": "true",

@@ -202,6 +202,9 @@ export function ShipScrollAnimation({
       img.onload = () => {
         if (!isComponentMountedRef.current) return;
         images[idx] = img;
+        if (idx === 1 || Math.round(currentRenderedFrameRef.current) === idx) {
+          renderFrame(idx);
+        }
       };
     };
 
@@ -385,7 +388,7 @@ export function ShipScrollAnimation({
           className="relative w-full h-full overflow-hidden flex items-center justify-center will-change-transform"
         >
           {/* Instant Native Image Paint via Picture: Vertical frames for Mobile (<768px), Horizontal for Desktop */}
-          <picture className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+          <picture className="block absolute inset-0 w-full h-full pointer-events-none select-none">
             <source
               media="(max-width: 767px)"
               srcSet={MOBILE_CONFIG.firstFrame}
@@ -393,7 +396,7 @@ export function ShipScrollAnimation({
             <img
               src={DESKTOP_CONFIG.firstFrame}
               alt="Hero Video Frame"
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+              className="w-full h-full object-cover pointer-events-none select-none"
             />
           </picture>
 
