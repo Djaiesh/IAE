@@ -17,9 +17,17 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Exporter Desk & Request Quotation | ATLANTA Import and Export",
+  title: "Request FOB/CIF Export Quotation & Trade Desk | ATLANTA Import & Export",
   description:
-    "Direct commercial trade desk for container allocations, FOB/CIF price inquiries, and commercial lab samples.",
+    "Connect directly with ATLANTA Import and Export trade desk in Chennai. Request firm CIF/FOB spot pricing, reefer container berth booking, and commercial lab samples for Indian spices, fresh vegetables, and fruits. 24-hour response window.",
+  keywords: [
+    "request export quotation India",
+    "CIF FOB spot quote agro export",
+    "agricultural commodities trade desk Chennai",
+    "reefer container booking India ports",
+    "spice sample request exporter",
+    "wholesale fruit vegetable export inquiry",
+  ],
 };
 
 interface ContactPageProps {

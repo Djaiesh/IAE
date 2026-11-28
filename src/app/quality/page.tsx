@@ -19,9 +19,17 @@ import { SITE_CONFIG } from "@/data/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Quality Assurance & Laboratory Assay Protocols | ATLANTA Import and Export",
+  title: "Export Quality Assurance & ISO 17025 Lab Assays | ATLANTA",
   description:
-    "Explore our multi-stage inspection pipeline, HPLC & GC-MS/MS laboratory assay standards, and international compliance documentation.",
+    "Examine ATLANTA's laboratory testing pipeline: HPLC curcumin & piperine quantification, GC-MS/MS 450+ pesticide MRL screening, EU aflatoxin limits, and Global-GAP cold-chain telemetry.",
+  keywords: [
+    "spice quality testing lab HPLC",
+    "agricultural export quality standards India",
+    "pesticide residue limit MRL testing",
+    "aflatoxin screening export spices",
+    "ISO 17025 certified lab testing India",
+    "phytosanitary export compliance certificate",
+  ],
 };
 
 export default function QualityPage() {

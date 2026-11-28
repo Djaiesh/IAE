@@ -37,9 +37,30 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = getProductBySlug(category, slug);
   if (!product) return { title: "Product Not Found" };
 
+  const title = `${product.name} Exporter India | ${product.grade || "Export Grade"} | ${SITE_CONFIG.name}`;
+  const packagingText = product.packaging ? ` Packaging: ${product.packaging}.` : "";
+  const originText = product.origin ? ` Direct origin: ${product.origin}.` : "";
+  const description = `${product.shortDescription}${originText}${packagingText} APEDA certified cold-chain container freight for international food manufacturing and wholesale.`;
+
   return {
-    title: `${product.name} | Export Specification | ${SITE_CONFIG.name}`,
-    description: product.shortDescription,
+    title,
+    description,
+    keywords: [
+      `${product.name} exporter`,
+      `${product.name} supplier India`,
+      `bulk ${product.name}`,
+      `buy ${product.name} container CIF`,
+      `${product.origin} export`,
+      `${product.grade} wholesale`,
+      "APEDA certified exporter India",
+      "agro commodity export sea freight",
+    ],
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [{ url: product.image, alt: product.name }],
+    },
   };
 }
 
@@ -53,9 +74,75 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://atlanta-exports.com";
+
+  // Schema.org Product & BreadcrumbList for Rich Google Search SERP Snippets
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: `${baseUrl}${product.image}`,
+    description: product.shortDescription,
+    category: `Agricultural Commodities > ${category.name}`,
+    countryOfOrigin: {
+      "@type": "Country",
+      name: "India",
+    },
+    brand: {
+      "@type": "Brand",
+      name: SITE_CONFIG.brandMark,
+    },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      price: "Contact Trade Desk for CIF Spot Index",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${baseUrl}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.name,
+        item: `${baseUrl}/products/${category.slug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: product.name,
+        item: `${baseUrl}/products/${category.slug}/${product.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="pt-28 pb-16 sm:pt-32 sm:pb-24 bg-transparent text-cream min-h-screen relative z-10">
+      {/* Schema.org Product & BreadcrumbList Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         
         {/* Breadcrumb Trail */}

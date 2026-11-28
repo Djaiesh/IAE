@@ -19,9 +19,17 @@ import { SITE_CONFIG } from "@/data/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Our Maritime Export Operations | ATLANTA Import and Export",
+  title: "Indian Agricultural Export Company | APEDA & FSSAI Certified | ATLANTA",
   description:
-    "Discover ATLANTA's legacy in international agricultural commerce, coastal logistics infrastructure, and audited cold-chain custody.",
+    "Learn about ATLANTA Import and Export, an APEDA & FSSAI registered Indian agro-export trading house headquartered in Chennai. Direct origin sourcing of lab-tested spices, hydro-cooled vegetables, and Global-GAP certified fruits shipped to 50+ international seaports.",
+  keywords: [
+    "Indian agricultural export company",
+    "APEDA certified exporter Chennai",
+    "FSSAI licensed food export India",
+    "agro commodity trading house India",
+    "direct farmgate procurement exporter",
+    "cold chain ocean export Chennai port",
+  ],
 };
 
 export default function AboutPage() {

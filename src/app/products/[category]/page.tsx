@@ -27,9 +27,39 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const category = getCategoryBySlug(categorySlug);
   if (!category) return { title: "Category Not Found" };
 
-  return {
-    title: `${category.name} Export Specifications | ${SITE_CONFIG.name}`,
+  const seoMeta: Record<string, { title: string; description: string; keywords: string[] }> = {
+    spices: {
+      title: "Indian Spices Exporter | Bulk Turmeric, Black Pepper & Chilli | ATLANTA",
+      description: "APEDA registered exporter of laboratory-calibrated Indian spices: Alleppey finger turmeric (curcumin 5.0%+), Malabar black pepper (TGSEB), and Guntur stemless chillies with ocean container freight.",
+      keywords: ["Indian spice exporter", "bulk turmeric exporter", "Alleppey turmeric curcumin 5", "Malabar black pepper TGSEB", "Guntur red chilli exporter", "bulk spices India CIF", "APEDA certified spice supplier"],
+    },
+    vegetables: {
+      title: "Fresh Vegetable Exporter India | Nashik Onions, Chillies & Okra | ATLANTA",
+      description: "Direct-origin Indian fresh vegetable exporter. Hydro-cooled Nashik red onions (55mm+), G4 fresh green chillies, and tender export okra with CA reefer cold chain to Rotterdam, Jebel Ali & worldwide ports.",
+      keywords: ["fresh vegetable exporter India", "Nashik red onion exporter", "bulk Indian onions sea freight", "G4 green chilli exporter", "fresh okra exporter", "APEDA registered vegetable exporter"],
+    },
+    fruits: {
+      title: "Fresh Fruit Exporter India | Alphonso Mangoes & Cavendish Bananas | ATLANTA",
+      description: "Global-GAP certified Indian fresh fruit exporter. Direct orchard GI-tagged Ratnagiri Alphonso mangoes, Bhagwa pomegranates, and Cavendish green bananas with ethylene-controlled cold chain sea freight.",
+      keywords: ["fresh fruit exporter India", "Alphonso mango exporter", "Ratnagiri mango sea freight", "Cavendish banana exporter India", "Bhagwa pomegranate exporter", "Global GAP fruit exporter India"],
+    },
+  };
+
+  const meta = seoMeta[categorySlug.toLowerCase()] || {
+    title: `${category.name} Export Specifications & Sea Freight | ${SITE_CONFIG.name}`,
     description: category.intro,
+    keywords: [`${category.name} exporter India`, `bulk ${category.name} export`, "agro commodity exporter"],
+  };
+
+  return {
+    title: meta.title,
+    description: meta.description,
+    keywords: meta.keywords,
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      type: "website",
+    },
   };
 }
 
@@ -69,8 +99,58 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     }
   };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://atlanta-exports.com";
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${baseUrl}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.name,
+        item: `${baseUrl}/products/${category.slug}`,
+      },
+    ],
+  };
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${category.name} Export Line`,
+    description: category.intro,
+    itemListElement: products.map((prod, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: prod.name,
+      url: `${baseUrl}/products/${category.slug}/${prod.slug}`,
+    })),
+  };
+
   return (
     <div className="bg-transparent text-cream min-h-screen relative z-10">
+      {/* Schema.org Breadcrumbs & ItemList for Rich Google Search Snippets */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+
       {/* 1. Cinematic Category Hero Video */}
       <PageHeroVideo
         videoSrc={getCategoryVideo(category.slug)}

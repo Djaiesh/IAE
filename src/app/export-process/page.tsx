@@ -19,9 +19,17 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Export Logistics Pipeline & Cargo Journey | ATLANTA Import and Export",
+  title: "Agro-Export Logistics & Reefer Cold Chain Process | ATLANTA",
   description:
-    "Explore our complete six-stage export logistics lifecycle: farmgate sourcing, lab inspection, protective packing, customs documentation, and ocean freight.",
+    "Follow ATLANTA's 6-stage agricultural export process: direct farmgate harvest, pre-cooling, ISO 17025 lab assays, phytosanitary customs clearance, and refrigerated sea freight through major Indian container ports.",
+  keywords: [
+    "agricultural export process India",
+    "cold chain sea freight logistics",
+    "reefer container export procedure",
+    "phytosanitary quarantine clearance India",
+    "APEDA export documentation pipeline",
+    "customs clearance Chennai JNPT Mundra ports",
+  ],
 };
 
 export default function ExportProcessPage() {

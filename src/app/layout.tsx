@@ -26,13 +26,36 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "B2B international exporter of laboratory-calibrated spices, hydro-cooled fresh vegetables, and Global-GAP certified tropical fruits with end-to-end cold chain sea freight.",
+    "Government of India APEDA & FSSAI registered B2B exporter of laboratory-calibrated Indian spices, hydro-cooled fresh vegetables, and Global-GAP certified tropical fruits with end-to-end cold chain sea freight.",
   keywords: [
-    "spice exporter", "agricultural commodities export", "turmeric curcumin export",
-    "black pepper TGSEB", "fresh onion sea freight", "alphonso mango exporter",
-    "cavendish banana reefer", "B2B agro trading", "APEDA registered exporter",
+    "Indian spice exporter",
+    "agricultural commodities export",
+    "turmeric curcumin export",
+    "black pepper TGSEB",
+    "fresh onion sea freight",
+    "alphonso mango exporter",
+    "cavendish banana reefer",
+    "fresh vegetable exporter India",
+    "fresh fruit exporter India",
+    "B2B agro trading",
+    "APEDA registered exporter",
+    "FSSAI export license",
+    "Global-GAP certified fruits",
+    "CIF FOB agricultural commodities",
+    "cold chain ocean logistics Chennai",
   ],
   authors: [{ name: SITE_CONFIG.name }],
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/",
+      ta: "/?lang=ta",
+      te: "/?lang=te",
+      hi: "/?lang=hi",
+      kn: "/?lang=kn",
+      "x-default": "/",
+    },
+  },
   openGraph: {
     title: `${SITE_CONFIG.name} | Precision Agro-Exports`,
     description: "Direct origin provenance and certified ocean freight for global food manufacturing, wholesale, and supermarket import partners.",
@@ -43,9 +66,62 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://atlanta-exports.com";
+
+  const globalOrganizationSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Corporation",
+        "@id": `${baseUrl}/#organization`,
+        name: SITE_CONFIG.name,
+        legalName: SITE_CONFIG.fullLegalName,
+        url: baseUrl,
+        logo: `${baseUrl}/images/atlanta-logo.jpg`,
+        description:
+          "Government of India APEDA, FSSAI, and Global-GAP accredited premier international exporter of single-origin spices, hydro-cooled fresh vegetables, and tropical fruits with end-to-end cold chain sea freight.",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Valasaravakkam",
+          addressLocality: "Chennai",
+          addressRegion: "Tamil Nadu",
+          postalCode: "600087",
+          addressCountry: "IN",
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+91-98765-43210",
+            contactType: "sales",
+            areaServed: ["NL", "DE", "AE", "SA", "US", "GB", "SG", "MY"],
+            availableLanguage: ["English", "Tamil", "Hindi", "Telugu", "Kannada"],
+          },
+        ],
+        sameAs: [
+          "https://www.instagram.com/freelancexpress_/",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: SITE_CONFIG.name,
+        publisher: {
+          "@id": `${baseUrl}/#organization`,
+        },
+        inLanguage: ["en", "ta", "te", "hi", "kn"],
+      },
+    ],
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Schema.org Global Organization & WebSite JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalOrganizationSchema) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
