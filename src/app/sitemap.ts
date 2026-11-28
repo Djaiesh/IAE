@@ -3,7 +3,7 @@ import { CATEGORIES } from "@/data/categories";
 import { PRODUCTS } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://iae-agroexports.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://atlanta-exports.com";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

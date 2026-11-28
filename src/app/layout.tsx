@@ -20,6 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://atlanta-exports.com"),
   title: {
     default: `${SITE_CONFIG.name} | International Agro-Commodity Exporter`,
     template: `%s | ${SITE_CONFIG.name}`,

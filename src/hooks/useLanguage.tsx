@@ -36,11 +36,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       document.cookie = `googtrans=${cookieValue}; domain=.${domain}; path=/;`;
     }
 
-    // Trigger select dropdown if Google Translate DOM is ready
-    const select = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
-    if (select) {
-      select.value = langCode === "en" ? "" : langCode;
-      select.dispatchEvent(new Event("change", { bubbles: true }));
+    // Trigger select dropdown if Google Translate DOM is ready, with retry if still loading
+    const applySelect = () => {
+      const select = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
+      if (select) {
+        select.value = langCode === "en" ? "" : langCode;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }
+      return false;
+    };
+
+    if (!applySelect()) {
+      setTimeout(applySelect, 300);
+      setTimeout(applySelect, 800);
     }
   }, []);
 
@@ -68,7 +77,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (!existingScript) {
         const script = document.createElement("script");
         script.id = "google-translate-script";
-        script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+        script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
         script.async = true;
         document.body.appendChild(script);
       }
