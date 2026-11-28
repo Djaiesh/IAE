@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { FileText, PhoneCall, Calculator, Sparkles, ChevronUp, ChevronDown } from "lucide-react";
 import { ProcurementTenderModal, TenderPreFill } from "./ProcurementTenderModal";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function FloatingRFQDock() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [preFill, setPreFill] = useState<TenderPreFill | undefined>(undefined);
@@ -140,7 +142,7 @@ export function FloatingRFQDock() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D68C66] to-[#C17B58] text-white font-bold text-xs uppercase tracking-wider shadow-[0_4px_20px_rgba(193,123,88,0.4)] hover:brightness-110 transition-all cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Request Spot Quote</span>
+            <span>{t("action.requestSpotQuote", "Request Spot Quote")}</span>
           </button>
 
           <button

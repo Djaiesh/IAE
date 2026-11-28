@@ -762,3 +762,32 @@ html.lenis { height: auto; }
   animation: diamondDrift var(--diamond-dur, 22s) ease-in-out infinite;
   animation-delay: var(--diamond-delay, 0s);
 }
+
+/* ── Clean Multilingual Styling & Google Translate Stealth Integration ── */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-simple,
+.goog-te-gadget,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-vH1Gmf {
+  display: none !important;
+}
+
+/* Prevent text highlighting or blue styling on translated elements */
+font[color], font {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

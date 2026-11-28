@@ -9,6 +9,7 @@ import { CustomCursor } from "@/components/ui/CustomCursor";
 import { FullScreenNavigationTransition } from "@/components/motion/FullScreenNavigationTransition";
 import { CorporateBackground } from "@/components/layout/CorporateBackground";
 import { SITE_CONFIG } from "@/data/site";
+import { LanguageProvider } from "@/hooks/useLanguage";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -83,40 +84,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
-        {/* Full-Page Radiant Corporate Maritime Background System */}
-        <CorporateBackground />
+        <LanguageProvider>
+          {/* Full-Page Radiant Corporate Maritime Background System */}
+          <CorporateBackground />
 
-        {/* Animated particles layer rendered server-side — pure CSS orbs */}
-        <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-          <div className="orb orb-teal  w-[700px] h-[700px] -top-48 -left-32  opacity-35" style={{ animationDelay: "0s", animationDuration: "18s" }} />
-          <div className="orb orb-gold  w-[500px] h-[500px] top-1/3 -right-40  opacity-25" style={{ animationDelay: "-6s", animationDuration: "22s" }} />
-          <div className="orb orb-ocean w-[600px] h-[600px] bottom-0  left-1/4  opacity-30" style={{ animationDelay: "-12s", animationDuration: "26s" }} />
-        </div>
+          {/* Animated particles layer rendered server-side — pure CSS orbs */}
+          <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+            <div className="orb orb-teal  w-[700px] h-[700px] -top-48 -left-32  opacity-35" style={{ animationDelay: "0s", animationDuration: "18s" }} />
+            <div className="orb orb-gold  w-[500px] h-[500px] top-1/3 -right-40  opacity-25" style={{ animationDelay: "-6s", animationDuration: "22s" }} />
+            <div className="orb orb-ocean w-[600px] h-[600px] bottom-0  left-1/4  opacity-30" style={{ animationDelay: "-12s", animationDuration: "26s" }} />
+          </div>
 
-        {/* Ambient Floating Luxury Gold Particles & Drifting Diamonds */}
-        <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-          <div className="floating-particle" style={{ top: '12%', left: '10%', ['--particle-dur' as any]: '16s', ['--particle-delay' as any]: '0s' }} />
-          <div className="floating-particle" style={{ top: '38%', left: '88%', ['--particle-dur' as any]: '21s', ['--particle-delay' as any]: '-4s' }} />
-          <div className="floating-particle" style={{ top: '65%', left: '22%', ['--particle-dur' as any]: '18s', ['--particle-delay' as any]: '-8s' }} />
-          <div className="floating-particle" style={{ top: '28%', left: '72%', ['--particle-dur' as any]: '23s', ['--particle-delay' as any]: '-2s' }} />
-          <div className="floating-particle" style={{ top: '82%', left: '52%', ['--particle-dur' as any]: '15s', ['--particle-delay' as any]: '-6s' }} />
-          <div className="floating-diamond" style={{ top: '18%', left: '58%', ['--diamond-dur' as any]: '24s', ['--diamond-delay' as any]: '0s' }} />
-          <div className="floating-diamond" style={{ top: '50%', left: '12%', ['--diamond-dur' as any]: '20s', ['--diamond-delay' as any]: '-5s' }} />
-          <div className="floating-diamond" style={{ top: '78%', left: '84%', ['--diamond-dur' as any]: '26s', ['--diamond-delay' as any]: '-10s' }} />
-        </div>
+          {/* Ambient Floating Luxury Gold Particles & Drifting Diamonds */}
+          <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+            <div className="floating-particle" style={{ top: '12%', left: '10%', ['--particle-dur' as any]: '16s', ['--particle-delay' as any]: '0s' }} />
+            <div className="floating-particle" style={{ top: '38%', left: '88%', ['--particle-dur' as any]: '21s', ['--particle-delay' as any]: '-4s' }} />
+            <div className="floating-particle" style={{ top: '65%', left: '22%', ['--particle-dur' as any]: '18s', ['--particle-delay' as any]: '-8s' }} />
+            <div className="floating-particle" style={{ top: '28%', left: '72%', ['--particle-dur' as any]: '23s', ['--particle-delay' as any]: '-2s' }} />
+            <div className="floating-particle" style={{ top: '82%', left: '52%', ['--particle-dur' as any]: '15s', ['--particle-delay' as any]: '-6s' }} />
+            <div className="floating-diamond" style={{ top: '18%', left: '58%', ['--diamond-dur' as any]: '24s', ['--diamond-delay' as any]: '0s' }} />
+            <div className="floating-diamond" style={{ top: '50%', left: '12%', ['--diamond-dur' as any]: '20s', ['--diamond-delay' as any]: '-5s' }} />
+            <div className="floating-diamond" style={{ top: '78%', left: '84%', ['--diamond-dur' as any]: '26s', ['--diamond-delay' as any]: '-10s' }} />
+          </div>
 
-        <EntryLoader />
-        <ScrollRevealProvider />
-        <CustomCursor />
-        <FullScreenNavigationTransition />
-        <Navbar />
+          <EntryLoader />
+          <ScrollRevealProvider />
+          <CustomCursor />
+          <FullScreenNavigationTransition />
+          <Navbar />
 
-        <main className="relative z-10 flex flex-col">
-          {children}
-        </main>
+          <main className="relative z-10 flex flex-col">
+            {children}
+          </main>
 
-        <FloatingRFQDock />
-        <Footer />
+          <FloatingRFQDock />
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

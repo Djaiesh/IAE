@@ -8,11 +8,25 @@ import { SITE_CONFIG } from "@/data/site";
 import { CATEGORIES } from "@/data/categories";
 import { ProcurementTenderModal } from "@/components/leads/ProcurementTenderModal";
 import { DottedBrandScatter } from "@/components/ui/DottedBrandScatter";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function Footer() {
+  const { t } = useLanguage();
   const [isTenderOpen, setIsTenderOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  const getNavLabel = (label: string) => {
+    switch (label) {
+      case "Home": return t("nav.home", "Home");
+      case "Products": return t("nav.products", "Products");
+      case "Quality": return t("nav.quality", "Quality");
+      case "Export Process": return t("nav.exportProcess", "Export Process");
+      case "About": return t("nav.about", "About");
+      case "Contact": return t("nav.contact", "Contact");
+      default: return label;
+    }
+  };
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -50,11 +64,11 @@ export function Footer() {
                 />
               </div>
               <div>
-                <span className="font-display text-2xl text-white font-bold tracking-widest block leading-none group-hover:text-[#C17B58] transition-colors">
+                <span translate="no" className="notranslate font-display text-2xl text-white font-bold tracking-widest block leading-none group-hover:text-[#C17B58] transition-colors">
                   ATLANTA
                 </span>
                 <span className="text-[10px] tracking-widest uppercase text-[#C17B58] font-semibold block mt-1">
-                  Import and Export
+                  {t("brand.tagline", "Import and Export")}
                 </span>
               </div>
             </Link>
@@ -66,13 +80,13 @@ export function Footer() {
             {/* Newsletter Spot Rate Subscription */}
             <div className="pt-2">
               <span className="text-xs font-semibold text-white block mb-2">
-                Monthly Spot CIF &amp; Market Intelligence Digest
+                {t("section.monthlyDigest", "Monthly Spot CIF & Market Intelligence Digest")}
               </span>
               <form onSubmit={handleSubscribe} className="flex items-center gap-2 max-w-sm">
                 <input
                   type="email"
                   required
-                  placeholder="Enter corporate email..."
+                  placeholder={t("section.newsletterPlaceholder", "Enter corporate email...")}
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   className="w-full bg-[#0E333C] border border-[#B8D0CE]/25 rounded-full px-4 py-2.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
@@ -81,7 +95,7 @@ export function Footer() {
                   type="submit"
                   className="px-5 py-2.5 rounded-full bg-[#C17B58] hover:bg-[#D68C66] text-xs font-bold text-white transition-all shrink-0 cursor-pointer shadow-md"
                 >
-                  Join
+                  {t("action.join", "Join")}
                 </button>
               </form>
               {subscribed && (
@@ -101,13 +115,13 @@ export function Footer() {
           {/* ── Col 2: Navigation (2 cols) ── */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
-              Navigation
+              {t("nav.navigation", "Navigation")}
             </h3>
             <ul className="space-y-3 text-sm">
               {SITE_CONFIG.navItems.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-slate-300 hover:text-white transition-colors block py-0.5">
-                    {item.label}
+                    {getNavLabel(item.label)}
                   </Link>
                 </li>
               ))}
@@ -117,7 +131,7 @@ export function Footer() {
           {/* ── Col 3: Commodities (2 cols) ── */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
-              Commodities
+              {t("section.commodities", "Commodities")}
             </h3>
             <ul className="space-y-3 text-sm">
               {CATEGORIES.map((cat) => (
@@ -133,7 +147,7 @@ export function Footer() {
               ))}
               <li className="pt-2">
                 <Link href="/products" className="text-xs uppercase tracking-wider text-[#C17B58] hover:underline transition-colors font-semibold">
-                  Full Catalogue →
+                  {t("action.fullCatalogue", "Full Catalogue →")}
                 </Link>
               </li>
             </ul>
@@ -143,7 +157,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58]">
-                Headquarters &amp; Location
+                {t("section.headquarters", "Headquarters & Location")}
               </h3>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Valasaravakkam,+Chennai,+Tamil+Nadu,+India"
@@ -151,7 +165,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-[11px] text-[#C17B58] hover:underline flex items-center gap-1"
               >
-                <span>View on Maps</span>
+                <span>{t("action.viewOnMaps", "View on Maps")}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -198,10 +212,10 @@ export function Footer() {
       {/* Legal Strip & Back to Top */}
       <div className="border-t border-[#B8D0CE]/15 py-4 bg-[#041117]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
-          <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. ALL RIGHTS RESERVED.</span>
+          <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}</span>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-right">
             <span className="text-slate-400 text-[11px] leading-relaxed">
-              Built by <strong className="text-[#C17B58] font-semibold">freelanceXpress</strong> — Empowering Global Commerce with High-Performance Digital Solutions
+              Built by <strong translate="no" className="notranslate text-[#C17B58] font-semibold">freelanceXpress</strong> — Empowering Global Commerce with High-Performance Digital Solutions
             </span>
             <button
               onClick={scrollToTop}
@@ -215,7 +229,7 @@ export function Footer() {
       </div>
 
       {/* ── Interactive Dotted Brand Particles ── */}
-      <div className="w-full bg-[#041117] border-t border-[#B8D0CE]/10 py-2 px-2 sm:px-6 overflow-hidden">
+      <div translate="no" className="notranslate w-full bg-[#041117] border-t border-[#B8D0CE]/10 py-2 px-2 sm:px-6 overflow-hidden">
         <DottedBrandScatter text="ATLANTA IMPORT AND EXPORT" />
       </div>
 

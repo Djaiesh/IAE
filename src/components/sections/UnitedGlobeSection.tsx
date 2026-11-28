@@ -5,6 +5,7 @@ import Link from "next/link";
 import * as THREE from "three";
 import { cn } from "@/lib/utils";
 import { ProcurementTenderModal } from "@/components/leads/ProcurementTenderModal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 // ─── 01. Precise Coordinates for Key Global Hubs (Matching Reference Image) ───
 interface GlobalHub {
@@ -250,6 +251,7 @@ interface UnitedGlobeSectionProps {
 export const UnitedGlobeSection = React.forwardRef<HTMLElement, UnitedGlobeSectionProps>(
   function UnitedGlobeSection({ className }, ref) {
     const mountRef = useRef<HTMLDivElement>(null);
+    const { t } = useLanguage();
     const [isTenderOpen, setIsTenderOpen] = useState(false);
     const [activeHubId, setActiveHubId] = useState<string | null>(null);
     const rotateToHubRef = useRef<((hub: GlobalHub) => void) | null>(null);
@@ -726,14 +728,14 @@ export const UnitedGlobeSection = React.forwardRef<HTMLElement, UnitedGlobeSecti
                 onClick={() => setIsTenderOpen(true)}
                 className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D68C66] to-[#C17B58] hover:brightness-110 text-white font-sans font-bold text-xs uppercase tracking-wider transition-all shadow-[0_10px_30px_rgba(193,123,88,0.4)] cursor-pointer active:scale-95 text-center"
               >
-                TALK WITH US
+                {t("action.talkWithUs", "TALK WITH US")}
               </button>
 
               <Link
                 href="/products"
                 className="px-8 py-3.5 rounded-full bg-white/10 border border-[#B8D0CE]/30 hover:bg-white/20 text-white font-sans font-bold text-xs uppercase tracking-wider transition-all cursor-pointer active:scale-95 text-center"
               >
-                OUR SERVICES
+                {t("action.ourServices", "OUR SERVICES")}
               </Link>
             </div>
           </div>

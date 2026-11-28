@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { LanguageSelector } from "@/components/ui/LanguageSelector";
 
 
 function InstagramGradientIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -41,6 +43,7 @@ function InstagramGradientIcon({ className = "w-5 h-5" }: { className?: string }
 
 export function Navbar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -54,11 +57,31 @@ export function Navbar() {
     setMobileOpen(false); 
   }, [pathname]);
 
+  const getNavLabel = (label: string) => {
+    switch (label) {
+      case "Home":
+        return t("nav.home", "Home");
+      case "Products":
+        return t("nav.products", "Products");
+      case "Quality":
+        return t("nav.quality", "Quality");
+      case "Export Process":
+        return t("nav.exportProcess", "Export Process");
+      case "About":
+        return t("nav.about", "About");
+      case "Contact":
+        return t("nav.contact", "Contact");
+      default:
+        return label;
+    }
+  };
+
   return (
     <>
       <header
+        translate="no"
         className={cn(
-          "fixed z-50 transition-all duration-500",
+          "notranslate fixed z-50 transition-all duration-500",
           isScrolled
             ? "top-0 left-0 right-0 py-2.5 sm:py-3 bg-[#061820]/95 backdrop-blur-2xl border-b border-[#B8D0CE]/20 shadow-[0_10px_35px_rgba(3,12,16,0.6)]"
             : "top-[max(0.75rem,env(safe-area-inset-top))] left-3 right-3 sm:left-5 sm:right-5 py-2 sm:py-3 bg-[#0E333C]/85 backdrop-blur-xl border border-[#B8D0CE]/25 rounded-full shadow-[0_10px_35px_rgba(3,12,16,0.5)]"
@@ -84,18 +107,18 @@ export function Navbar() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="font-display text-base sm:text-2xl font-bold text-white block leading-none tracking-wider sm:tracking-widest group-hover:text-[#C17B58] transition-colors">
+                  <span translate="no" className="notranslate font-display text-base sm:text-2xl font-bold text-white block leading-none tracking-wider sm:tracking-widest group-hover:text-[#C17B58] transition-colors">
                     ATLANTA
                   </span>
                   <span className="text-[8px] sm:text-[9px] tracking-widest uppercase text-[#C17B58] font-sans font-medium block mt-0.5">
-                    Import and Export
+                    {t("brand.tagline", "Import and Export")}
                   </span>
                 </div>
               </Link>
             </div>
 
             {/* ── CENTER: Floating Navigation Pills ── */}
-            <nav className="hidden lg:flex items-center justify-center flex-1 px-2" aria-label="Main Navigation">
+            <nav translate="no" className="notranslate hidden lg:flex items-center justify-center flex-1 px-2" aria-label="Main Navigation">
               <div className="flex items-center gap-1 p-1.5 rounded-full bg-[#061820]/75 border border-[#B8D0CE]/15 backdrop-blur-xl shadow-inner">
                 {SITE_CONFIG.navItems.map((item) => {
                   const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -110,15 +133,18 @@ export function Navbar() {
                           : "text-slate-300 hover:text-white hover:bg-white/5 font-medium"
                       )}
                     >
-                      {item.label}
+                      {getNavLabel(item.label)}
                     </Link>
                   );
                 })}
               </div>
             </nav>
 
-            {/* ── RIGHT: Instagram Icon & WhatsApp Contact Button ── */}
-            <div className="flex items-center gap-2 sm:gap-3 justify-end shrink-0">
+            {/* ── RIGHT: Language Selector, Instagram & WhatsApp Contact ── */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 justify-end shrink-0">
+
+              {/* Language Selector Dropdown */}
+              <LanguageSelector variant="navbar" />
 
               {/* Instagram Link with Authentic Gradient Logo */}
               <a
@@ -142,7 +168,9 @@ export function Navbar() {
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
-                <span className="text-xs font-bold font-sans tracking-wide text-white">Contact</span>
+                <span className="text-xs font-bold font-sans tracking-wide text-white">
+                  {t("action.contact", "Contact")}
+                </span>
               </a>
 
               {/* Mobile Menu Button */}
@@ -171,13 +199,14 @@ export function Navbar() {
       </div>
 
       <div
+        translate="no"
         className={cn(
-          "fixed inset-y-0 right-0 z-40 w-full sm:w-96 lg:hidden transition-transform duration-500 ease-in-out bg-[#0E333C] border-l border-[#B8D0CE]/20",
+          "notranslate fixed inset-y-0 right-0 z-40 w-full sm:w-96 lg:hidden transition-transform duration-500 ease-in-out bg-[#0E333C] border-l border-[#B8D0CE]/20",
           mobileOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
         <div className="relative h-full flex flex-col pt-24 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto">
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+          <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
             <div className="flex items-center gap-2.5">
               <div
                 className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md flex items-center justify-center p-0.5"
@@ -191,11 +220,16 @@ export function Navbar() {
                   sizes="36px"
                 />
               </div>
-              <span className="font-display text-2xl font-bold text-white tracking-widest">ATLANTA</span>
+              <span translate="no" className="notranslate font-display text-2xl font-bold text-white tracking-widest">ATLANTA</span>
             </div>
             <span className="text-[10px] uppercase font-bold tracking-widest text-[#C17B58] px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-              Navigation
+              {t("nav.navigation", "Navigation")}
             </span>
+          </div>
+
+          {/* Mobile Language Switcher Selector */}
+          <div className="mb-4 pb-4 border-b border-white/10">
+            <LanguageSelector variant="mobile" />
           </div>
 
           <nav className="flex flex-col gap-2 flex-1">
@@ -215,7 +249,7 @@ export function Navbar() {
                 >
                   <span className="flex items-center gap-3">
                     <span className="text-xs font-mono text-[#C17B58]/60">0{i + 1}.</span>
-                    <span>{item.label}</span>
+                    <span>{getNavLabel(item.label)}</span>
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-slate-500" />
                 </Link>
@@ -234,7 +268,9 @@ export function Navbar() {
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
-              <span>Contact on WhatsApp</span>
+              <span className="text-white font-bold text-xs uppercase tracking-wider">
+                {t("action.contactWhatsapp", "Contact on WhatsApp")}
+              </span>
             </a>
 
             <div className="flex items-center justify-center gap-4 py-1">
