@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { LanguageCode, SUPPORTED_LANGUAGES, TRANSLATIONS, LanguageOption } from "@/lib/i18n";
+import { LanguageTransitionLoader } from "@/components/ui/LanguageTransitionLoader";
 
 interface LanguageContextType {
   language: LanguageCode;
@@ -9,6 +10,7 @@ interface LanguageContextType {
   t: (key: string, fallback?: string) => string;
   currentLanguageOption: LanguageOption;
   languages: LanguageOption[];
+  isTranslating: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -18,6 +20,8 @@ const STORAGE_KEY = "atlanta_preferred_lang";
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<LanguageCode>("en");
   const [mounted, setMounted] = useState(false);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [targetLang, setTargetLang] = useState<LanguageOption | null>(null);
 
   // Sync with Google Translate hidden widget
   const triggerGoogleTranslate = useCallback((langCode: LanguageCode) => {
@@ -35,7 +39,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     // Trigger select dropdown if Google Translate DOM is ready
     const select = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
     if (select) {
-      select.value = langCode;
+      select.value = langCode === "en" ? "" : langCode;
       select.dispatchEvent(new Event("change", { bubbles: true }));
     }
   }, []);
@@ -83,6 +87,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [triggerGoogleTranslate]);
 
   const setLanguage = useCallback((lang: LanguageCode) => {
+    if (lang === language) return;
+
+    const target = SUPPORTED_LANGUAGES.find((l) => l.code === lang) || SUPPORTED_LANGUAGES[0];
+    setIsTranslating(true);
+    setTargetLang(target);
+
     setLanguageState(lang);
     try {
       localStorage.setItem(STORAGE_KEY, lang);
@@ -90,14 +100,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
     triggerGoogleTranslate(lang);
 
-    // If switching back to English from another language that was translated by Google,
-    // clear the translation cookie and reload to reset DOM clean state
-    if (lang === "en" && document.cookie.includes("googtrans")) {
+    if (lang === "en") {
       document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
       document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${window.location.hostname}; path=/;`;
-      window.location.reload();
     }
-  }, [triggerGoogleTranslate]);
+
+    // In-place transition: hold smooth loader briefly so translations apply without jumping or reloading
+    setTimeout(() => {
+      setIsTranslating(false);
+      setTargetLang(null);
+    }, 600);
+  }, [language, triggerGoogleTranslate]);
 
   const t = useCallback(
     (key: string, fallback?: string): string => {
@@ -125,10 +138,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         t,
         currentLanguageOption,
         languages: SUPPORTED_LANGUAGES,
+        isTranslating,
       }}
     >
       {/* Hidden Google Translate Hook Container - mounted only after client hydration */}
       {mounted && <div id="google_translate_element" style={{ display: "none" }} suppressHydrationWarning />}
+
+      {/* In-Place Luxury Language Transition Loader (Never reloads page, keeps exact scroll position) */}
+      <LanguageTransitionLoader isVisible={isTranslating} targetLanguage={targetLang} />
+
       {children}
     </LanguageContext.Provider>
   );
@@ -144,6 +162,7 @@ export function useLanguage() {
       t: (key: string, fallback?: string) => TRANSLATIONS.en[key] || fallback || key,
       currentLanguageOption: SUPPORTED_LANGUAGES[0],
       languages: SUPPORTED_LANGUAGES,
+      isTranslating: false,
     };
   }
   return context;

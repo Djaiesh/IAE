@@ -84,10 +84,10 @@ export function Navbar() {
           "notranslate fixed z-[100000] transition-all duration-500",
           isScrolled
             ? "top-0 left-0 right-0 py-2 sm:py-2.5 bg-[#0B252E]/95 backdrop-blur-2xl border-b border-[#C17B58]/40 shadow-[0_12px_40px_rgba(3,12,16,0.85)]"
-            : "top-[max(0.75rem,env(safe-area-inset-top))] left-2 right-2 sm:left-4 sm:right-4 lg:left-6 lg:right-6 py-2 sm:py-2.5 bg-[#0E333C]/95 backdrop-blur-2xl border border-[#C17B58]/40 rounded-full shadow-[0_15px_45px_rgba(3,12,16,0.7)]"
+            : "top-[max(0.6rem,env(safe-area-inset-top))] left-2.5 right-2.5 sm:left-4 sm:right-4 xl:left-6 xl:right-6 py-2 sm:py-2.5 bg-[#0E333C]/95 backdrop-blur-2xl border border-[#C17B58]/40 rounded-full shadow-[0_15px_45px_rgba(3,12,16,0.7)]"
         )}
       >
-        <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+        <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 xl:px-6">
           <div className="flex items-center justify-between gap-1.5 sm:gap-3 w-full">
 
             {/* ── LEFT: ATLANTA Brand Logo & Name ── */}
@@ -117,9 +117,9 @@ export function Navbar() {
               </Link>
             </div>
 
-            {/* ── CENTER: Floating Navigation Pills (Visible on lg 1024px+) ── */}
-            <nav translate="no" className="notranslate hidden lg:flex items-center justify-center flex-1 px-1 xl:px-2 min-w-0" aria-label="Main Navigation">
-              <div className="flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-[#061820]/85 border border-[#C17B58]/25 backdrop-blur-xl shadow-inner overflow-x-auto no-scrollbar">
+            {/* ── CENTER: Floating Navigation Pills (Visible on xl 1280px+ desktop for zero wrapping/clipping) ── */}
+            <nav translate="no" className="notranslate hidden xl:flex items-center justify-center flex-1 px-2 min-w-0" aria-label="Main Navigation">
+              <div className="flex items-center gap-1 p-1 rounded-full bg-[#061820]/85 border border-[#C17B58]/25 backdrop-blur-xl shadow-inner">
                 {SITE_CONFIG.navItems.map((item) => {
                   const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                   return (
@@ -127,7 +127,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "relative whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 text-[11px] xl:text-xs font-sans uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer shrink-0",
+                        "relative whitespace-nowrap px-3.5 py-1.5 text-xs font-sans uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer shrink-0",
                         isActive
                           ? "text-white bg-[#C17B58] font-bold shadow-[0_0_15px_rgba(193,123,88,0.4)]"
                           : "text-slate-200 hover:text-white hover:bg-white/10 font-medium"
@@ -173,11 +173,11 @@ export function Navbar() {
                 </span>
               </a>
 
-              {/* Mobile Menu Button (Visible on < lg) */}
+              {/* Mobile Menu Button (Visible on < xl viewports) */}
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 rounded-full border border-[#B8D0CE]/20 bg-white/5 text-white hover:border-[#C17B58]/50 transition-colors focus:outline-none cursor-pointer shrink-0"
+                className="xl:hidden p-2 rounded-full border border-[#B8D0CE]/20 bg-white/5 text-white hover:border-[#C17B58]/50 transition-colors focus:outline-none cursor-pointer shrink-0"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
               >
                 {mobileOpen ? <X className="w-5 h-5 text-[#C17B58]" /> : <Menu className="w-5 h-5" />}
@@ -191,7 +191,7 @@ export function Navbar() {
       {/* ── Mobile Drawer ── */}
       <div
         className={cn(
-          "fixed inset-0 z-40 lg:hidden transition-opacity duration-500",
+          "fixed inset-0 z-[100001] xl:hidden transition-opacity duration-500",
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >
@@ -201,15 +201,15 @@ export function Navbar() {
       <div
         translate="no"
         className={cn(
-          "notranslate fixed inset-y-0 right-0 z-40 w-full sm:w-96 lg:hidden transition-transform duration-500 ease-in-out bg-[#0E333C] border-l border-[#B8D0CE]/20",
+          "notranslate fixed inset-y-0 right-0 z-[100002] w-full sm:w-96 xl:hidden transition-transform duration-500 ease-in-out bg-[#0E333C] border-l border-[#B8D0CE]/20 shadow-2xl",
           mobileOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <div className="relative h-full flex flex-col pt-24 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto">
+        <div className="relative h-full flex flex-col pt-20 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto">
           <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md flex items-center justify-center p-0.5"
+                className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md flex items-center justify-center p-0.5 shrink-0"
                 style={{ backgroundColor: "#0d1017" }}
               >
                 <Image
@@ -220,11 +220,21 @@ export function Navbar() {
                   sizes="36px"
                 />
               </div>
-              <span translate="no" className="notranslate font-display text-2xl font-bold text-white tracking-widest">ATLANTA</span>
+              <div className="flex flex-col text-left">
+                <span translate="no" className="notranslate font-display text-xl font-bold text-white tracking-widest leading-none">ATLANTA</span>
+                <span className="text-[8px] tracking-widest uppercase text-[#C17B58] font-sans font-medium mt-0.5">
+                  {t("brand.tagline", "Import and Export")}
+                </span>
+              </div>
             </div>
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#C17B58] px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-              {t("nav.navigation", "Navigation")}
-            </span>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="p-2 rounded-full border border-white/15 bg-white/5 text-slate-200 hover:text-white hover:border-[#C17B58] transition-colors cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-5 h-5 text-[#C17B58]" />
+            </button>
           </div>
 
           {/* Mobile Language Switcher Selector */}
