@@ -20,11 +20,16 @@ interface FormState {
   country: string;
   destinationPort: string;
   selectedProduct: string;
+  customProduct: string;
   estimatedVolume: string;
+  customVolume: string;
   enquiryType: "quote" | "sample" | "contract";
   incoTerm: string;
+  customIncoTerm: string;
   message: string;
 }
+
+const CUSTOM_OPTION = "__custom__";
 
 export function EnquiryForm({
   initialProduct = "",
@@ -39,9 +44,12 @@ export function EnquiryForm({
     country: "",
     destinationPort: initialPort || "",
     selectedProduct: initialProduct || (PRODUCTS[0]?.name || ""),
+    customProduct: "",
     estimatedVolume: "1 x 20ft FCL Container",
+    customVolume: "",
     enquiryType: initialType,
     incoTerm: "CIF",
+    customIncoTerm: "",
     message: "",
   });
 
@@ -65,13 +73,26 @@ export function EnquiryForm({
     return Object.keys(e).length === 0;
   };
 
+  const effectiveProduct =
+    form.selectedProduct === CUSTOM_OPTION
+      ? form.customProduct.trim() || "Custom Agro Commodity Request"
+      : form.selectedProduct;
+  const effectiveVolume =
+    form.estimatedVolume === CUSTOM_OPTION
+      ? form.customVolume.trim() || "Custom Volume"
+      : form.estimatedVolume;
+  const effectiveIncoTerm =
+    form.incoTerm === CUSTOM_OPTION
+      ? form.customIncoTerm.trim() || "Custom Delivery Terms"
+      : form.incoTerm;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus("submitting");
     setSubmitError(null);
 
-    const matchedProduct = PRODUCTS.find((p) => p.name === form.selectedProduct);
+    const matchedProduct = PRODUCTS.find((p) => p.name === effectiveProduct);
     const quoteTypeMap: Record<FormState["enquiryType"], UnifiedQuoteType> = {
       quote: "FCL Quote",
       sample: "Lab Sample",
@@ -86,10 +107,10 @@ export function EnquiryForm({
       companyName: form.company,
       country: form.country,
       destinationPort: form.destinationPort,
-      category: matchedProduct?.category ? matchedProduct.category.toUpperCase() : "Export Commodity",
-      commodity: form.selectedProduct,
-      volume: form.estimatedVolume,
-      incoterm: form.incoTerm,
+      category: matchedProduct?.category ? matchedProduct.category.toUpperCase() : "Custom / Export Commodity",
+      commodity: effectiveProduct,
+      volume: effectiveVolume,
+      incoterm: effectiveIncoTerm,
       notes: form.message,
     });
 
@@ -125,12 +146,12 @@ export function EnquiryForm({
         <p className="font-sans text-sm text-foam/80 max-w-md mx-auto font-light leading-relaxed mb-6">
           Thank you, <span className="text-cream font-medium">{form.name}</span>. Your commercial trade inquiry from{" "}
           <span className="text-cream font-medium">{form.company}</span> for{" "}
-          <span className="text-saffron font-medium">{form.selectedProduct}</span> has been received by our maritime dispatch desk, and a confirmation email has been sent to <span className="text-cream font-medium">{form.email}</span>.
+          <span className="text-saffron font-medium">{effectiveProduct}</span> has been received by our maritime dispatch desk, and a confirmation email has been sent to <span className="text-cream font-medium">{form.email}</span>.
         </p>
         <div className="p-5 rounded-3xl bg-white/5 border border-white/10 text-left max-w-sm mx-auto text-xs font-sans space-y-2 text-foam/80 mb-6">
           <div>
             <span className="text-saffron font-semibold">Commodity: </span>
-            {form.selectedProduct}
+            {effectiveProduct}
           </div>
           <div>
             <span className="text-saffron font-semibold">Discharge Port: </span>
@@ -138,7 +159,7 @@ export function EnquiryForm({
           </div>
           <div>
             <span className="text-saffron font-semibold">Delivery Basis: </span>
-            {form.incoTerm} IncoTerms 2020
+            {effectiveIncoTerm}
           </div>
           <div>
             <span className="text-saffron font-semibold">Turnaround: </span>
@@ -310,7 +331,17 @@ export function EnquiryForm({
               <option value="FOB">FOB — Free on Board (JNPT / Mundra)</option>
               <option value="CFR">CFR — Cost and Freight</option>
               <option value="Air">Air Freight (Perishable / Urgent)</option>
+              <option value={CUSTOM_OPTION}>Other / Custom Terms (Write below)</option>
             </select>
+            {form.incoTerm === CUSTOM_OPTION && (
+              <input
+                type="text"
+                placeholder="Specify delivery terms (e.g. EXW, DDP, DAP)..."
+                value={form.customIncoTerm}
+                onChange={(e) => handleInputChange("customIncoTerm", e.target.value)}
+                className="mt-2.5 w-full px-5 py-3 rounded-2xl bg-white/5 border border-saffron/40 font-sans text-base sm:text-sm text-cream placeholder-foam/40 focus:outline-none focus:ring-2 focus:ring-saffron/40"
+              />
+            )}
           </div>
         </div>
 
@@ -331,7 +362,17 @@ export function EnquiryForm({
                   [{p.category.toUpperCase()}] {p.name}
                 </option>
               ))}
+              <option value={CUSTOM_OPTION}>Other / Multiple Commodities (Write below)</option>
             </select>
+            {form.selectedProduct === CUSTOM_OPTION && (
+              <input
+                type="text"
+                placeholder="Enter commodity names, grades, or custom mix..."
+                value={form.customProduct}
+                onChange={(e) => handleInputChange("customProduct", e.target.value)}
+                className="mt-2.5 w-full px-5 py-3 rounded-2xl bg-white/5 border border-saffron/40 font-sans text-base sm:text-sm text-cream placeholder-foam/40 focus:outline-none focus:ring-2 focus:ring-saffron/40"
+              />
+            )}
           </div>
 
           <div>
@@ -349,14 +390,24 @@ export function EnquiryForm({
               <option value="1 x 40ft High Cube Reefer">1 x 40ft High Cube Reefer (~22–28 MT)</option>
               <option value="Multiple Containers / Month">Annual Supply / Multiple Reefers Per Month</option>
               <option value="Air Freight Pallet">Air Freight Pallet (Urgent Shipments)</option>
+              <option value={CUSTOM_OPTION}>Other / Custom Volume or Trial Order (Write below)</option>
             </select>
+            {form.estimatedVolume === CUSTOM_OPTION && (
+              <input
+                type="text"
+                placeholder="Enter required volume / weight (e.g. 5 MT LCL)..."
+                value={form.customVolume}
+                onChange={(e) => handleInputChange("customVolume", e.target.value)}
+                className="mt-2.5 w-full px-5 py-3 rounded-2xl bg-white/5 border border-saffron/40 font-sans text-base sm:text-sm text-cream placeholder-foam/40 focus:outline-none focus:ring-2 focus:ring-saffron/40"
+              />
+            )}
           </div>
         </div>
 
         {/* Message / Specifications */}
         <div>
           <label htmlFor="message" className="font-sans text-[11px] uppercase tracking-eyebrow text-foam/60 block mb-2 font-semibold">
-            Specific Requirements / Quality Tolerances
+            Your Custom Points, Specifications &amp; Tolerances
           </label>
           <textarea
             id="message"

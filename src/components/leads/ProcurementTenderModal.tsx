@@ -46,6 +46,8 @@ const COMMODITY_CATALOG = [
   { value: "Scheduled Reefer Freight Allocation", label: "Scheduled Reefer Freight (Mundra / JNPT Berths)", category: "Logistics" },
 ];
 
+const CUSTOM_OPTION = "__custom__";
+
 export function ProcurementTenderModal({
   isOpen,
   onClose,
@@ -53,9 +55,13 @@ export function ProcurementTenderModal({
 }: ProcurementTenderModalProps) {
   const [step, setStep] = useState(1);
   const [commodity, setCommodity] = useState("Alleppey Finger Turmeric (Curcumin 5.0%+)");
+  const [customCommodity, setCustomCommodity] = useState("");
   const [packaging, setPackaging] = useState("25kg Double Food-Grade PP Bags");
+  const [customPackaging, setCustomPackaging] = useState("");
   const [incoterm, setIncoterm] = useState("CIF (Cost, Insurance & Freight)");
+  const [customIncoterm, setCustomIncoterm] = useState("");
   const [containerType, setContainerType] = useState("40ft High-Cube CA Reefer");
+  const [customContainerType, setCustomContainerType] = useState("");
   const [destinationPort, setDestinationPort] = useState("Rotterdam (Netherlands)");
   const [monthlyVolume, setMonthlyVolume] = useState("1 x 40ft Reefer FCL");
 
@@ -102,8 +108,25 @@ export function ProcurementTenderModal({
 
   if (!isOpen) return null;
 
-  const matchedCatalog = COMMODITY_CATALOG.find((c) => c.value === commodity);
-  const resolvedCategory = preFill?.category || matchedCatalog?.category || "General Agro-Catalog";
+  const effectiveCommodity =
+    commodity === CUSTOM_OPTION
+      ? customCommodity.trim() || "Custom Agro Commodity Request"
+      : commodity;
+  const effectivePackaging =
+    packaging === CUSTOM_OPTION
+      ? customPackaging.trim() || "Custom Packaging Specification"
+      : packaging;
+  const effectiveIncoterm =
+    incoterm === CUSTOM_OPTION
+      ? customIncoterm.trim() || "Custom Delivery Terms"
+      : incoterm;
+  const effectiveContainerType =
+    containerType === CUSTOM_OPTION
+      ? customContainerType.trim() || "Custom Container / Freight Mode"
+      : containerType;
+
+  const matchedCatalog = COMMODITY_CATALOG.find((c) => c.value === effectiveCommodity);
+  const resolvedCategory = preFill?.category || matchedCatalog?.category || "Custom / General Agro-Catalog";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,11 +153,11 @@ export function ProcurementTenderModal({
       country,
       destinationPort,
       category: resolvedCategory,
-      commodity,
+      commodity: effectiveCommodity,
       volume: monthlyVolume,
-      packaging,
-      incoterm,
-      containerType,
+      packaging: effectivePackaging,
+      incoterm: effectiveIncoterm,
+      containerType: effectiveContainerType,
       notes,
     });
 
@@ -158,8 +181,9 @@ export function ProcurementTenderModal({
   };
 
   const handleWhatsAppDirect = () => {
+    const customPoints = notes.trim() ? `\n- Buyer Notes: ${notes.trim()}` : "";
     const text = encodeURIComponent(
-      `Hello ATLANTA Import and Export Trade Desk,\n\nI am requesting an official B2B Tender / Spot Quote:\n- Commodity: ${commodity}\n- Packaging: ${packaging}\n- Volume: ${monthlyVolume}\n- Incoterm: ${incoterm}\n- Destination Port: ${destinationPort}\n- Company: ${companyName || "International Buyer"}\n- Country: ${country || "Global"}\n\nPlease share current CIF proforma index.`
+      `Hello ATLANTA Import and Export Trade Desk,\n\nI am requesting an official B2B Tender / Spot Quote:\n- Commodity: ${effectiveCommodity}\n- Packaging: ${effectivePackaging}\n- Volume: ${monthlyVolume}\n- Incoterm: ${effectiveIncoterm}\n- Equipment: ${effectiveContainerType}\n- Destination Port: ${destinationPort}\n- Company: ${companyName || "International Buyer"}\n- Country: ${country || "Global"}${customPoints}\n\nPlease share current CIF proforma index.`
     );
     window.open(`https://wa.me/919876543210?text=${text}`, "_blank");
   };
@@ -250,7 +274,7 @@ export function ProcurementTenderModal({
           </div>
         )}
 
-        {/* Step 1: Commodity Selection */}
+        {/* Step 1: Commodity Selection + Free-Text Custom Points */}
         {step === 1 && (
           <div className="space-y-4">
             <div>
@@ -263,15 +287,28 @@ export function ProcurementTenderModal({
                 className="w-full bg-[#164A55] border border-white/15 rounded-2xl px-4 py-3.5 text-white text-base sm:text-sm focus:outline-none focus:border-[#C17B58] transition-colors"
               >
                 {/* Dynamically include pre-filled custom item if not in default catalog */}
-                {commodity && !COMMODITY_CATALOG.some((c) => c.value === commodity) && (
-                  <option value={commodity}>{commodity}</option>
-                )}
+                {commodity &&
+                  commodity !== CUSTOM_OPTION &&
+                  !COMMODITY_CATALOG.some((c) => c.value === commodity) && (
+                    <option value={commodity}>{commodity}</option>
+                  )}
                 {COMMODITY_CATALOG.map((c) => (
                   <option key={c.value} value={c.value}>
                     {c.label}
                   </option>
                 ))}
+                <option value={CUSTOM_OPTION}>Other / Custom Commodity or Multi-Item Mix (Type below)</option>
               </select>
+              {commodity === CUSTOM_OPTION && (
+                <input
+                  type="text"
+                  required
+                  value={customCommodity}
+                  onChange={(e) => setCustomCommodity(e.target.value)}
+                  placeholder="Enter your custom commodity, grade, or mixed items..."
+                  className="mt-2.5 w-full bg-[#0B252E] border border-[#C17B58]/50 rounded-2xl px-4 py-3 text-white text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                />
+              )}
             </div>
 
             <div>
@@ -283,18 +320,44 @@ export function ProcurementTenderModal({
                 onChange={(e) => setPackaging(e.target.value)}
                 className="w-full bg-[#164A55] border border-white/15 rounded-2xl px-4 py-3.5 text-white text-base sm:text-sm focus:outline-none focus:border-[#C17B58] transition-colors"
               >
-                {packaging && !["25kg Double Food-Grade PP Bags", "50kg Natural Jute Bags (Machine Stitched)", "10kg Pre-Cooled Ventilated Corrugated Cartons", "25kg High-Barrier Nitrogen Vacuum Sacks", "Custom Private Label Importer Packaging"].includes(packaging) && (
-                  <option value={packaging}>{packaging}</option>
-                )}
+                {packaging &&
+                  packaging !== CUSTOM_OPTION &&
+                  !["25kg Double Food-Grade PP Bags", "50kg Natural Jute Bags (Machine Stitched)", "10kg Pre-Cooled Ventilated Corrugated Cartons", "25kg High-Barrier Nitrogen Vacuum Sacks", "Custom Private Label Importer Packaging"].includes(packaging) && (
+                    <option value={packaging}>{packaging}</option>
+                  )}
                 <option value="25kg Double Food-Grade PP Bags">25kg Double Food-Grade PP Bags with Inner Poly Liner</option>
                 <option value="50kg Natural Jute Bags (Machine Stitched)">50kg Natural Jute Bags (Machine Stitched &amp; Fumigated)</option>
                 <option value="10kg Pre-Cooled Ventilated Corrugated Cartons">10kg Pre-Cooled Ventilated Corrugated Cartons</option>
                 <option value="25kg High-Barrier Nitrogen Vacuum Sacks">25kg High-Barrier Nitrogen Vacuum Sacks</option>
                 <option value="Custom Private Label Importer Packaging">Custom Private Label Importer Packaging</option>
+                <option value={CUSTOM_OPTION}>Other / Custom Packaging Details (Type below)</option>
               </select>
+              {packaging === CUSTOM_OPTION && (
+                <input
+                  type="text"
+                  required
+                  value={customPackaging}
+                  onChange={(e) => setCustomPackaging(e.target.value)}
+                  placeholder="e.g. 15kg mesh bags, 500g retail pouches, pallet branding..."
+                  className="mt-2.5 w-full bg-[#0B252E] border border-[#C17B58]/50 rounded-2xl px-4 py-3 text-white text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                />
+              )}
             </div>
 
-            <div className="pt-4 flex justify-end">
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-slate-300 font-semibold mb-2">
+                Your Custom Points / Requirements (Optional)
+              </label>
+              <textarea
+                rows={2}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Add any extra commodities, target moisture/curcumin specs, coconut/spice requests, or custom points..."
+                className="w-full bg-[#164A55] border border-white/15 rounded-2xl px-4 py-2.5 text-white text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58] transition-colors resize-none"
+              />
+            </div>
+
+            <div className="pt-2 flex justify-end">
               <button
                 type="button"
                 onClick={() => setStep(2)}
@@ -324,7 +387,18 @@ export function ProcurementTenderModal({
                   <option value="FOB (Free On Board - Indian Seaport)">FOB (Free On Board - JNPT/Mundra)</option>
                   <option value="CFR (Cost and Freight)">CFR (Cost and Freight)</option>
                   <option value="DAP (Delivered at Place - Cold Hub)">DAP (Delivered at Place)</option>
+                  <option value={CUSTOM_OPTION}>Other / Custom Terms (Specify)</option>
                 </select>
+                {incoterm === CUSTOM_OPTION && (
+                  <input
+                    type="text"
+                    required
+                    value={customIncoterm}
+                    onChange={(e) => setCustomIncoterm(e.target.value)}
+                    placeholder="Specify delivery terms (e.g. EXW, DDP, Air CIF)..."
+                    className="mt-2.5 w-full bg-[#0B252E] border border-[#C17B58]/50 rounded-2xl px-4 py-3 text-white text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                  />
+                )}
               </div>
 
               <div>
@@ -340,7 +414,18 @@ export function ProcurementTenderModal({
                   <option value="20ft Standard Dry Container">20ft Standard Dry FCL (Spices &amp; Dry Food)</option>
                   <option value="40ft Standard Dry Container">40ft Standard Dry FCL</option>
                   <option value="Direct Air Freight Pallet Allocation">Direct Air Freight Pallet Allocation</option>
+                  <option value={CUSTOM_OPTION}>Other / Custom Freight or LCL (Specify)</option>
                 </select>
+                {containerType === CUSTOM_OPTION && (
+                  <input
+                    type="text"
+                    required
+                    value={customContainerType}
+                    onChange={(e) => setCustomContainerType(e.target.value)}
+                    placeholder="e.g. LCL consolidated pallets, DHL/Air sample..."
+                    className="mt-2.5 w-full bg-[#0B252E] border border-[#C17B58]/50 rounded-2xl px-4 py-3 text-white text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                  />
+                )}
               </div>
             </div>
 
@@ -527,7 +612,7 @@ export function ProcurementTenderModal({
                 Tender Successfully Registered
               </h4>
               <p className="text-slate-400 text-sm max-w-md mx-auto mt-2">
-                Your B2B procurement docket for <span className="text-[#C17B58] font-semibold">{commodity}</span> to <span className="text-white font-semibold">{destinationPort}</span> has been dispatched directly to the ATLANTA Export Trade Desk, and a confirmation email has been sent to <span className="text-white font-medium">{email}</span>.
+                Your B2B procurement docket for <span className="text-[#C17B58] font-semibold">{effectiveCommodity}</span> to <span className="text-white font-semibold">{destinationPort}</span> has been dispatched directly to the ATLANTA Export Trade Desk, and a confirmation email has been sent to <span className="text-white font-medium">{email}</span>.
               </p>
             </div>
 

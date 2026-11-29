@@ -97,9 +97,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             availableLanguage: ["English", "Tamil", "Hindi", "Telugu", "Kannada"],
           },
         ],
-        sameAs: [
-          "https://www.instagram.com/freelancexpress_/",
-        ],
       },
       {
         "@type": "WebSite",

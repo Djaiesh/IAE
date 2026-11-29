@@ -12,7 +12,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { sendUnifiedQuoteEmail } from "@/lib/emailService";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isTenderOpen, setIsTenderOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -78,7 +78,7 @@ export function Footer() {
                 <span translate="no" className="notranslate font-display text-2xl text-white font-bold tracking-widest block leading-none group-hover:text-[#C17B58] transition-colors">
                   ATLANTA
                 </span>
-                <span className="text-[10px] tracking-widest uppercase text-[#C17B58] font-semibold block mt-1">
+                <span translate="no" className="notranslate text-[10px] tracking-widest uppercase text-[#C17B58] font-semibold block mt-1">
                   {t("brand.tagline", "Import and Export")}
                 </span>
               </div>
@@ -90,21 +90,24 @@ export function Footer() {
 
             {/* Newsletter Spot Rate Subscription */}
             <div className="pt-2">
-              <span className="text-xs font-semibold text-white block mb-2">
+              <span translate="no" className="notranslate text-xs font-semibold text-white block mb-2">
                 {t("section.monthlyDigest", "Monthly Spot CIF & Market Intelligence Digest")}
               </span>
               <form onSubmit={handleSubscribe} className="flex items-center gap-2 max-w-sm">
                 <input
+                  key={`newsletter-email-${language}`}
                   type="email"
                   required
+                  translate="no"
                   placeholder={t("section.newsletterPlaceholder", "Enter corporate email...")}
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="w-full bg-[#0E333C] border border-[#B8D0CE]/25 rounded-full px-4 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
+                  className="notranslate w-full bg-[#0E333C] border border-[#B8D0CE]/25 rounded-full px-4 py-2.5 text-base sm:text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C17B58]"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-full bg-[#C17B58] hover:bg-[#D68C66] text-xs font-bold text-white transition-all shrink-0 cursor-pointer shadow-md"
+                  translate="no"
+                  className="notranslate px-5 py-2.5 rounded-full bg-[#C17B58] hover:bg-[#D68C66] text-xs font-bold text-white transition-all shrink-0 cursor-pointer shadow-md"
                 >
                   {t("action.join", "Join")}
                 </button>
@@ -125,13 +128,13 @@ export function Footer() {
 
           {/* ── Col 2: Navigation (2 cols) ── */}
           <div className="lg:col-span-2 lg:justify-self-center">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
+            <h3 translate="no" className="notranslate text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
               {t("nav.navigation", "Navigation")}
             </h3>
             <ul className="space-y-3 text-sm">
               {SITE_CONFIG.navItems.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-slate-300 hover:text-white transition-colors block py-0.5">
+                  <Link href={item.href} translate="no" className="notranslate text-slate-300 hover:text-white transition-colors block py-0.5">
                     {getNavLabel(item.label)}
                   </Link>
                 </li>
@@ -141,7 +144,7 @@ export function Footer() {
 
           {/* ── Col 3: Commodities (2 cols) ── */}
           <div className="lg:col-span-2 lg:justify-self-center">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
+            <h3 translate="no" className="notranslate text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
               {t("section.commodities", "Commodities")}
             </h3>
             <ul className="space-y-3 text-sm">
@@ -157,7 +160,7 @@ export function Footer() {
                 </li>
               ))}
               <li className="pt-2">
-                <Link href="/products" className="text-xs uppercase tracking-wider text-[#C17B58] hover:underline transition-colors font-semibold">
+                <Link href="/products" translate="no" className="notranslate text-xs uppercase tracking-wider text-[#C17B58] hover:underline transition-colors font-semibold">
                   {t("action.fullCatalogue", "Full Catalogue →")}
                 </Link>
               </li>
@@ -167,7 +170,7 @@ export function Footer() {
           {/* ── Col 4: Registered Office & Interactive Location Map (4 cols) ── */}
           <div className="lg:col-span-4 lg:w-full lg:max-w-lg lg:ml-auto space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58]">
+              <h3 translate="no" className="notranslate text-xs font-bold uppercase tracking-widest text-[#C17B58]">
                 {t("section.headquarters", "Headquarters & Location")}
               </h3>
               <a
@@ -176,7 +179,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-[11px] text-[#C17B58] hover:underline flex items-center gap-1"
               >
-                <span>{t("action.viewOnMaps", "View on Maps")}</span>
+                <span translate="no" className="notranslate">{t("action.viewOnMaps", "View on Maps")}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -223,7 +226,7 @@ export function Footer() {
       {/* Legal Strip & Back to Top */}
       <div className="border-t border-[#B8D0CE]/15 py-4 bg-[#041117]">
         <div className="w-full px-3 sm:px-8 lg:px-10 xl:px-12 2xl:px-14 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
-          <span className="text-[9.5px] sm:text-xs tracking-tight sm:tracking-normal whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
+          <span translate="no" className="notranslate text-[9.5px] sm:text-xs tracking-tight sm:tracking-normal whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
             © {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}
           </span>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-right">

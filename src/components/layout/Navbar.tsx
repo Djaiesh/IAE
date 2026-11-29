@@ -10,37 +10,6 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
 import { LanguageSelector } from "@/components/ui/LanguageSelector";
 
-
-function InstagramGradientIcon({ className = "w-5 h-5" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="igGradientNavbar" cx="20%" cy="115%" r="140%">
-          <stop offset="0%" stopColor="#fdf497" />
-          <stop offset="10%" stopColor="#fdf497" />
-          <stop offset="45%" stopColor="#fd5949" />
-          <stop offset="65%" stopColor="#d6249f" />
-          <stop offset="90%" stopColor="#285AEB" />
-        </radialGradient>
-      </defs>
-      {/* Instagram Gradient Rounded Square */}
-      <rect width="24" height="24" rx="6.5" fill="url(#igGradientNavbar)" />
-      {/* Camera Outer Rounded Square */}
-      <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="#ffffff" strokeWidth="1.8" fill="none" />
-      {/* Center Lens */}
-      <circle cx="12" cy="12" r="3.8" stroke="#ffffff" strokeWidth="1.8" fill="none" />
-      {/* Flash Dot */}
-      <circle cx="16.5" cy="7.5" r="1.1" fill="#ffffff" />
-    </svg>
-  );
-}
-
 export function Navbar() {
   const pathname = usePathname();
   const { t } = useLanguage();
@@ -140,22 +109,11 @@ export function Navbar() {
               </div>
             </nav>
 
-            {/* ── RIGHT: Language Selector, Instagram & WhatsApp Contact ── */}
+            {/* ── RIGHT: Language Selector & WhatsApp Contact ── */}
             <div className="flex items-center gap-1.5 sm:gap-2 justify-end shrink-0">
 
               {/* Language Selector Dropdown */}
               <LanguageSelector variant="navbar" />
-
-              {/* Instagram Link with Authentic Gradient Logo */}
-              <a
-                href="https://www.instagram.com/freelancexpress_/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow freelanceXpress on Instagram"
-                className="p-1.5 sm:p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-pink-500/40 transition-all cursor-pointer flex items-center justify-center hover:scale-105 shadow-sm shrink-0"
-              >
-                <InstagramGradientIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-sm" />
-              </a>
 
               {/* WhatsApp Contact Button */}
               <a
@@ -282,18 +240,6 @@ export function Navbar() {
                 {t("action.contactWhatsapp", "Contact on WhatsApp")}
               </span>
             </a>
-
-            <div className="flex items-center justify-center gap-4 py-1">
-              <a
-                href="https://www.instagram.com/freelancexpress_/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-slate-300 hover:text-white text-xs font-sans font-medium hover:border-[#C17B58]/50 transition-colors"
-              >
-                <InstagramGradientIcon className="w-4 h-4 rounded-sm" />
-                <span>Follow on Instagram</span>
-              </a>
-            </div>
 
             <div className="text-center text-[10px] text-slate-500 font-mono mt-1">
               Trade Desk: {SITE_CONFIG.contact.salesDesk}

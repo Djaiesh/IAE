@@ -38,6 +38,15 @@ export function EntryLoader() {
 
   // Determine horizontal vs vertical entry video immediately upon client mount
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("atlanta_skip_intro_once") === "1") {
+        sessionStorage.removeItem("atlanta_skip_intro_once");
+        dismissedRef.current = true;
+        setVisible(false);
+        return;
+      }
+    } catch {}
+
     const isMobile =
       typeof window !== "undefined"
         ? window.matchMedia("(max-width: 767px)").matches || window.innerWidth < 768
