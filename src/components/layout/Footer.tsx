@@ -9,6 +9,7 @@ import { CATEGORIES } from "@/data/categories";
 import { ProcurementTenderModal } from "@/components/leads/ProcurementTenderModal";
 import { DottedBrandScatter } from "@/components/ui/DottedBrandScatter";
 import { useLanguage } from "@/hooks/useLanguage";
+import { sendUnifiedQuoteEmail } from "@/lib/emailService";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -30,9 +31,19 @@ export function Footer() {
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newsletterEmail) {
+      await sendUnifiedQuoteEmail({
+        quoteType: "Market Intelligence Digest",
+        inquirySource: "Footer Newsletter Subscription",
+        buyerName: "Market Digest Subscriber",
+        buyerEmail: newsletterEmail,
+        category: "Market Intelligence",
+        commodity: "Monthly Spot CIF & Market Intelligence Digest",
+        volume: "Bulletin Subscription",
+        notes: "Subscribed to monthly Spot CIF rates & harvest schedule digest.",
+      });
       setSubscribed(true);
       setTimeout(() => setSubscribed(false), 4000);
       setNewsletterEmail("");

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { CheckCircle2, Send, Info } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { sendUnifiedQuoteEmail, UnifiedQuoteType } from "@/lib/emailService";
 
 interface EnquiryFormProps {
   initialProduct?: string;
@@ -46,6 +47,8 @@ export function EnquiryForm({
 
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string>("");
 
   const validate = (): boolean => {
     const e: Partial<Record<keyof FormState, string>> = {};
@@ -62,13 +65,42 @@ export function EnquiryForm({
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus("submitting");
-    setTimeout(() => {
-      setStatus("success");
-    }, 700);
+    setSubmitError(null);
+
+    const matchedProduct = PRODUCTS.find((p) => p.name === form.selectedProduct);
+    const quoteTypeMap: Record<FormState["enquiryType"], UnifiedQuoteType> = {
+      quote: "FCL Quote",
+      sample: "Lab Sample",
+      contract: "Annual Contract",
+    };
+
+    const result = await sendUnifiedQuoteEmail({
+      quoteType: quoteTypeMap[form.enquiryType],
+      inquirySource: `Commercial Trade Desk (${quoteTypeMap[form.enquiryType]})`,
+      buyerName: form.name,
+      buyerEmail: form.email,
+      companyName: form.company,
+      country: form.country,
+      destinationPort: form.destinationPort,
+      category: matchedProduct?.category ? matchedProduct.category.toUpperCase() : "Export Commodity",
+      commodity: form.selectedProduct,
+      volume: form.estimatedVolume,
+      incoterm: form.incoTerm,
+      notes: form.message,
+    });
+
+    if (!result.ok) {
+      setStatus("idle");
+      setSubmitError(result.error || "Unable to submit inquiry right now. Please contact our WhatsApp trade desk.");
+      return;
+    }
+
+    setReferenceId(result.referenceId);
+    setStatus("success");
   };
 
   const handleInputChange = (field: keyof FormState, value: string) => {
@@ -85,10 +117,15 @@ export function EnquiryForm({
           <CheckCircle2 className="w-8 h-8 text-saffron" />
         </div>
         <h3 className="font-display text-2xl text-cream mb-3">Inquiry Logged</h3>
+        {referenceId && (
+          <div className="inline-block px-3.5 py-1 rounded-full bg-[#C17B58]/15 border border-[#C17B58]/35 text-[11px] font-mono text-[#C17B58] mb-3">
+            Ref: {referenceId}
+          </div>
+        )}
         <p className="font-sans text-sm text-foam/80 max-w-md mx-auto font-light leading-relaxed mb-6">
           Thank you, <span className="text-cream font-medium">{form.name}</span>. Your commercial trade inquiry from{" "}
           <span className="text-cream font-medium">{form.company}</span> for{" "}
-          <span className="text-saffron font-medium">{form.selectedProduct}</span> has been received by our maritime dispatch desk.
+          <span className="text-saffron font-medium">{form.selectedProduct}</span> has been received by our maritime dispatch desk, and a confirmation email has been sent to <span className="text-cream font-medium">{form.email}</span>.
         </p>
         <div className="p-5 rounded-3xl bg-white/5 border border-white/10 text-left max-w-sm mx-auto text-xs font-sans space-y-2 text-foam/80 mb-6">
           <div>
@@ -331,6 +368,12 @@ export function EnquiryForm({
           />
         </div>
 
+        {submitError && (
+          <div className="p-3.5 rounded-2xl bg-red-500/15 border border-red-500/40 font-sans text-xs text-red-200">
+            {submitError}
+          </div>
+        )}
+
         {/* Submit Button */}
         <button
           type="submit"
@@ -338,7 +381,7 @@ export function EnquiryForm({
           className="btn-primary w-full justify-center text-xs py-4 min-h-[48px] disabled:opacity-50"
         >
           {status === "submitting" ? (
-            "Validating Export Inquiry..."
+            "Sending Export Inquiry..."
           ) : (
             <>
               <Send className="w-4 h-4" />

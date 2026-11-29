@@ -15,6 +15,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { sendUnifiedQuoteEmail, UnifiedQuoteType } from "@/lib/emailService";
 
 export interface TenderPreFill {
   commodity?: string;
@@ -66,6 +67,8 @@ export function ProcurementTenderModal({
   const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string>("");
 
   // 01. Reset and pre-fill form dynamically whenever modal opens or preFill changes
   useEffect(() => {
@@ -73,6 +76,8 @@ export function ProcurementTenderModal({
       setStep(1);
       setIsSubmitting(false);
       setIsSuccess(false);
+      setSubmitError(null);
+      setReferenceId("");
 
       if (preFill?.commodity) {
         setCommodity(preFill.commodity);
@@ -97,21 +102,59 @@ export function ProcurementTenderModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const matchedCatalog = COMMODITY_CATALOG.find((c) => c.value === commodity);
+  const resolvedCategory = preFill?.category || matchedCatalog?.category || "General Agro-Catalog";
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate high-speed B2B dispatch
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      setStep(4);
-    }, 700);
+    setSubmitError(null);
+
+    const resolvedQuoteType: UnifiedQuoteType = preFill?.category
+      ? "Category Quote"
+      : preFill?.containerType
+      ? "CIF Freight Lock"
+      : "Spot Quote";
+
+    const result = await sendUnifiedQuoteEmail({
+      quoteType: resolvedQuoteType,
+      inquirySource: preFill?.category
+        ? `Category Tender (${preFill.category})`
+        : preFill?.containerType
+        ? "Reefer Freight Estimator"
+        : "Spot Quote Tender Modal",
+      buyerName,
+      buyerEmail: email,
+      companyName,
+      phoneWhatsapp: whatsapp,
+      country,
+      destinationPort,
+      category: resolvedCategory,
+      commodity,
+      volume: monthlyVolume,
+      packaging,
+      incoterm,
+      containerType,
+      notes,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(result.error || "Unable to send inquiry right now. Please try WhatsApp Desk.");
+      return;
+    }
+
+    setReferenceId(result.referenceId);
+    setIsSuccess(true);
+    setStep(4);
   };
 
   const handleResetForAnother = () => {
     setStep(1);
     setIsSuccess(false);
     setIsSubmitting(false);
+    setSubmitError(null);
+    setReferenceId("");
   };
 
   const handleWhatsAppDirect = () => {
@@ -441,6 +484,12 @@ export function ProcurementTenderModal({
               />
             </div>
 
+            {submitError && (
+              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-xs text-red-200">
+                {submitError}
+              </div>
+            )}
+
             <div className="pt-4 flex items-center justify-between">
               <button
                 type="button"
@@ -454,7 +503,7 @@ export function ProcurementTenderModal({
                 disabled={isSubmitting}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-bold text-xs tracking-wider uppercase hover:opacity-95 transition-opacity cursor-pointer shadow-lg shadow-emerald-500/25"
               >
-                {isSubmitting ? "Locking & Encrypting Tender..." : "Submit Formal Tender & Lock Spot Rate"}
+                {isSubmitting ? "Sending Trade Docket..." : "Submit Formal Tender & Lock Spot Rate"}
                 <CheckCircle2 className="w-4 h-4" />
               </button>
             </div>
@@ -469,11 +518,16 @@ export function ProcurementTenderModal({
             </div>
 
             <div>
+              {referenceId && (
+                <div className="inline-block px-3.5 py-1 rounded-full bg-[#C17B58]/15 border border-[#C17B58]/35 text-[11px] font-mono text-[#C17B58] mb-2">
+                  Ref: {referenceId}
+                </div>
+              )}
               <h4 className="font-display text-2xl text-white font-medium">
                 Tender Successfully Registered
               </h4>
               <p className="text-slate-400 text-sm max-w-md mx-auto mt-2">
-                Your B2B procurement docket for <span className="text-[#C17B58] font-semibold">{commodity}</span> to <span className="text-white font-semibold">{destinationPort}</span> has been dispatched directly to the ATLANTA Sovereign Export Trade Desk.
+                Your B2B procurement docket for <span className="text-[#C17B58] font-semibold">{commodity}</span> to <span className="text-white font-semibold">{destinationPort}</span> has been dispatched directly to the ATLANTA Export Trade Desk, and a confirmation email has been sent to <span className="text-white font-medium">{email}</span>.
               </p>
             </div>
 

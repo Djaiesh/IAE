@@ -48,38 +48,78 @@ export function LanguageSelector({
 
   if (variant === "mobile") {
     return (
-      <div translate="no" className={cn("notranslate w-full py-2", className)}>
+      <div ref={containerRef} translate="no" className={cn("notranslate relative w-full py-2", className)}>
         <span className="text-[10px] font-sans uppercase font-bold tracking-widest text-[#C17B58] block mb-2 px-1">
           Language / மொழி / భాష / भाषा
         </span>
-        <div className="grid grid-cols-2 gap-2">
-          {languages.map((lang) => {
-            const isSelected = lang.code === language;
-            return (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => handleSelect(lang.code)}
-                className={cn(
-                  "flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-sans transition-all cursor-pointer",
-                  isSelected
-                    ? "bg-[#C17B58]/20 border-[#C17B58] text-white font-bold shadow-md shadow-[#C17B58]/20"
-                    : "bg-white/5 border-white/10 text-slate-300 hover:text-white hover:bg-white/10"
-                )}
-              >
-                <div className="flex flex-col text-left">
-                  <span className="text-white text-xs leading-tight font-medium">
-                    {lang.nativeName}
-                  </span>
-                  <span className="text-[10px] text-slate-400">
-                    {lang.label}
-                  </span>
-                </div>
-                {isSelected && <Check className="w-3.5 h-3.5 text-[#C17B58] shrink-0" />}
-              </button>
-            );
-          })}
-        </div>
+
+        {/* Mobile Dropdown Trigger */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-haspopup="true"
+          aria-expanded={isOpen}
+          aria-label="Select Language"
+          className={cn(
+            "w-full flex items-center justify-between px-4 py-3 rounded-2xl border text-sm font-sans transition-all cursor-pointer select-none",
+            isOpen
+              ? "border-[#C17B58] bg-[#C17B58]/15 text-white shadow-[0_0_20px_rgba(193,123,88,0.2)]"
+              : "border-[#B8D0CE]/25 bg-white/5 hover:bg-white/10 hover:border-[#C17B58]/50 text-white"
+          )}
+        >
+          <span className="flex items-center gap-2.5">
+            <Globe className="w-4 h-4 text-[#C17B58] shrink-0" />
+            <span className="font-semibold text-white">
+              {currentLanguageOption.nativeName}
+            </span>
+            <span className="text-xs text-slate-400">
+              ({currentLanguageOption.label})
+            </span>
+          </span>
+          <ChevronDown
+            className={cn(
+              "w-4 h-4 text-slate-300 transition-transform duration-200 shrink-0",
+              isOpen && "rotate-180 text-[#C17B58]"
+            )}
+          />
+        </button>
+
+        {/* Mobile Dropdown Options List */}
+        {isOpen && (
+          <div
+            role="menu"
+            aria-orientation="vertical"
+            className="mt-2 w-full rounded-2xl bg-[#061820]/95 backdrop-blur-2xl border border-[#B8D0CE]/25 shadow-[0_15px_40px_rgba(3,12,16,0.85)] py-1.5 px-1.5 space-y-1 z-50"
+          >
+            {languages.map((lang) => {
+              const isSelected = lang.code === language;
+              return (
+                <button
+                  key={lang.code}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleSelect(lang.code)}
+                  className={cn(
+                    "w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-sans transition-all cursor-pointer text-left",
+                    isSelected
+                      ? "bg-[#C17B58]/20 text-white font-bold border border-[#C17B58]/50"
+                      : "text-slate-300 hover:text-white hover:bg-white/10"
+                  )}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="text-white text-xs font-medium">
+                      {lang.nativeName}
+                    </span>
+                    <span className="text-[11px] text-slate-400">
+                      · {lang.label}
+                    </span>
+                  </div>
+                  {isSelected && <Check className="w-3.5 h-3.5 text-[#C17B58] shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     );
   }

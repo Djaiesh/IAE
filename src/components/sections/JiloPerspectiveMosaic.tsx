@@ -14,25 +14,33 @@ interface MosaicTile {
 }
 
 const MOSAIC_TILES_ROW1: MosaicTile[] = [
-  { id: "tile-1", image: "/images/jilo-container-port-sunset.jpg", title: "Container Port Terminal", category: "Logistics" },
-  { id: "tile-2", image: "/images/luxury-spices-curcumin.jpg", title: "High-Curcumin Turmeric", category: "Spices" },
-  { id: "tile-3", image: "/images/jilo-farmgate-harvest.jpg", title: "Western Ghats Harvest", category: "Origin" },
-  { id: "tile-4", image: "/images/container-stage-3-crane.jpg", title: "Gantry Crane Stacking", category: "Maritime" },
-  { id: "tile-5", image: "/images/jilo-turmeric-sorting.jpg", title: "Optical Sorting Packhouse", category: "Quality" },
-  { id: "tile-6", image: "/images/luxury-fresh-produce.jpg", title: "Hydro-Cooled Red Onions", category: "Vegetables" },
-  { id: "tile-7", image: "/images/luxury-ocean-vessel.jpg", title: "Trans-Oceanic Freight", category: "Sea Freight" },
-  { id: "tile-8", image: "/images/luxury-exotic-fruits.jpg", title: "GI Ratnagiri Alphonso", category: "Fruits" },
+  { id: "tile-1", image: "/images/products/alleppey-finger-turmeric.jpg", title: "Alleppey Finger Turmeric", category: "Spices" },
+  { id: "tile-2", image: "/images/products/nashik-red-onion.jpg", title: "Nashik Export Red Onions", category: "Vegetables" },
+  { id: "tile-3", image: "/images/products/ratnagiri-alphonso-mango.jpg", title: "GI Ratnagiri Alphonso", category: "Fruits" },
+  { id: "tile-4", image: "/images/mosaic/mosaic-hplc-lab-testing.jpg", title: "HPLC Curcumin Assay", category: "Testing" },
+  { id: "tile-5", image: "/images/products/tellicherry-black-pepper.jpg", title: "Malabar TGSEB Pepper", category: "Spices" },
+  { id: "tile-6", image: "/images/products/tender-green-okra.jpg", title: "Pre-Cooled Tender Okra", category: "Vegetables" },
+  { id: "tile-7", image: "/images/products/bhagwa-pomegranate.jpg", title: "Bhagwa Ruby Pomegranates", category: "Fruits" },
 ];
 
 const MOSAIC_TILES_ROW2: MosaicTile[] = [
-  { id: "tile-9", image: "/images/jilo-reefer-vessel-open-ocean.jpg", title: "Midnight Ocean Voyage", category: "Cold Chain" },
-  { id: "tile-10", image: "/images/container-stage-2-sealed.jpg", title: "NPPO Phytosanitary Seals", category: "Compliance" },
-  { id: "tile-11", image: "/images/container-stage-4-vessel.jpg", title: "Liner Vessel Departure", category: "Berths" },
-  { id: "tile-12", image: "/images/container-stage-1-open.jpg", title: "CA Reefer Loading", category: "Equipment" },
-  { id: "tile-13", image: "/images/agro-export-gallery-mosaic.jpg", title: "Commercial Produce Packing", category: "Packhouse" },
-  { id: "tile-14", image: "/images/jilo-ocean-bg.jpg", title: "Indian Ocean Deep Lane", category: "Logistics" },
-  { id: "tile-15", image: "/images/luxury-spices-curcumin.jpg", title: "HPLC Laboratory Assay", category: "Testing" },
-  { id: "tile-16", image: "/images/jilo-farmgate-harvest.jpg", title: "Export Grade Harvest", category: "Agriculture" },
+  { id: "tile-8", image: "/images/mosaic/mosaic-pesticide-residue-test.jpg", title: "LC-MS Pesticide Screening", category: "Testing" },
+  { id: "tile-9", image: "/images/products/guntur-red-chilli.jpg", title: "Guntur S17 Red Chilli", category: "Spices" },
+  { id: "tile-10", image: "/images/products/g4-green-chilli.jpg", title: "Class AAA Green Chillies", category: "Vegetables" },
+  { id: "tile-11", image: "/images/products/cavendish-green-banana.jpg", title: "Export Cavendish Bananas", category: "Fruits" },
+  { id: "tile-12", image: "/images/jilo-turmeric-sorting.jpg", title: "Optical Laser QC Scan", category: "Testing" },
+  { id: "tile-13", image: "/images/mosaic/mosaic-cardamom-cloves.jpg", title: "Malabar Cardamom & Cloves", category: "Spices" },
+  { id: "tile-14", image: "/images/products/moringa-drumsticks.jpg", title: "Fresh Moringa Drumsticks", category: "Vegetables" },
+];
+
+const MOSAIC_TILES_ROW3: MosaicTile[] = [
+  { id: "tile-15", image: "/images/mosaic/mosaic-fresh-guava-grapes.jpg", title: "Thompson Grapes & Guava", category: "Fruits" },
+  { id: "tile-16", image: "/images/mosaic/mosaic-brix-moisture-qc.jpg", title: "Digital Brix & Moisture QC", category: "Testing" },
+  { id: "tile-17", image: "/images/mosaic/mosaic-nutmeg-ginger-spice.jpg", title: "Whole Ginger, Nutmeg & Saffron", category: "Spices" },
+  { id: "tile-18", image: "/images/mosaic/mosaic-fresh-veggies-assorted.jpg", title: "Hydro-Cooled Greens & Corn", category: "Vegetables" },
+  { id: "tile-19", image: "/images/luxury-exotic-fruits.jpg", title: "Tropical Orchard Selection", category: "Fruits" },
+  { id: "tile-20", image: "/images/mosaic/mosaic-cumin-coriander.jpg", title: "Cumin & Coriander Seeds", category: "Spices" },
+  { id: "tile-21", image: "/images/luxury-fresh-produce.jpg", title: "Assorted Farm-Fresh Harvest", category: "Vegetables" },
 ];
 
 export function JiloPerspectiveMosaic() {
@@ -59,10 +67,10 @@ export function JiloPerspectiveMosaic() {
           </span>
         </div>
         <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight">
-          Sovereign Agro-Export Mosaic
+          Harvest-to-Lab Export Gallery
         </h2>
         <p className="text-slate-200 text-xs sm:text-sm md:text-base max-w-2xl mx-auto mt-3 font-light leading-relaxed">
-          An unbroken visual timeline spanning Western Ghats harvest co-operatives, optical packhouse sorting, containerized reefer stowage, and global berth departures.
+          Showcasing single-origin Indian spices, hydro-cooled vegetables, tropical fruits, and accredited HPLC and residue laboratory verification.
         </p>
       </div>
 
@@ -142,7 +150,7 @@ export function JiloPerspectiveMosaic() {
               animation: "glideAnimation 38s linear infinite",
             }}
           >
-            {[...MOSAIC_TILES_ROW1, ...MOSAIC_TILES_ROW2].map((tile, i) => (
+            {[...MOSAIC_TILES_ROW3, ...MOSAIC_TILES_ROW3].map((tile, i) => (
               <div
                 key={`r3-${tile.id}-${i}`}
                 className="group relative w-56 sm:w-68 lg:w-76 h-36 sm:h-44 lg:h-48 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-[#164A55]/80 shadow-2xl transition-all duration-500 hover:border-[#C17B58] hover:scale-[1.04] shrink-0 cursor-pointer"
