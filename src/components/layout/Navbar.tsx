@@ -87,7 +87,7 @@ export function Navbar() {
             : "top-[max(0.6rem,env(safe-area-inset-top))] left-2.5 right-2.5 sm:left-4 sm:right-4 xl:left-6 xl:right-6 py-2 sm:py-2.5 bg-[#0E333C]/95 backdrop-blur-2xl border border-[#C17B58]/40 rounded-full shadow-[0_15px_45px_rgba(3,12,16,0.7)]"
         )}
       >
-        <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 xl:px-6">
+        <div className="w-full px-3 sm:px-5 xl:px-6 2xl:px-8">
           <div className="flex items-center justify-between gap-1.5 sm:gap-3 w-full">
 
             {/* ── LEFT: ATLANTA Brand Logo & Name ── */}
@@ -119,7 +119,7 @@ export function Navbar() {
 
             {/* ── CENTER: Floating Navigation Pills (Visible on xl 1280px+ desktop for zero wrapping/clipping) ── */}
             <nav translate="no" className="notranslate hidden xl:flex items-center justify-center flex-1 px-2 min-w-0" aria-label="Main Navigation">
-              <div className="flex items-center gap-1 p-1 rounded-full bg-[#061820]/85 border border-[#C17B58]/25 backdrop-blur-xl shadow-inner">
+              <div className="flex items-center gap-0.5 2xl:gap-1 p-1 rounded-full bg-[#061820]/85 border border-[#C17B58]/25 backdrop-blur-xl shadow-inner">
                 {SITE_CONFIG.navItems.map((item) => {
                   const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                   return (
@@ -127,7 +127,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "relative whitespace-nowrap px-3.5 py-1.5 text-xs font-sans uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer shrink-0",
+                        "relative whitespace-nowrap px-2.5 2xl:px-3.5 py-1.5 text-[11px] 2xl:text-xs font-sans uppercase tracking-normal 2xl:tracking-wider rounded-full transition-all duration-200 cursor-pointer shrink-0",
                         isActive
                           ? "text-white bg-[#C17B58] font-bold shadow-[0_0_15px_rgba(193,123,88,0.4)]"
                           : "text-slate-200 hover:text-white hover:bg-white/10 font-medium"
