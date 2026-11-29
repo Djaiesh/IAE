@@ -59,7 +59,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           { value: "<2h", label: "Response Window" },
           { value: "FOB / CIF", label: "IncoTerms 2020" },
           { value: "Air Courier", label: "Sample Allotments" },
-          { value: "Valsaravakkam", label: "Chennai HQ Desk" },
+          { value: "Chidambaram", label: "Registered Office · TN" },
         ]}
         primaryCtaText="Complete RFQ Form"
         primaryCtaHref="#rfq-form"
@@ -184,23 +184,23 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
             </div>
 
-            {/* Interactive Location Map Box - Valasaravakkam, Chennai */}
-            <div className="glass rounded-4xl p-7 border border-white/10 space-y-4">
+            {/* Interactive Location Map Box - Chidambaram, Cuddalore, Tamil Nadu */}
+            <div className="glass rounded-3xl sm:rounded-4xl p-6 sm:p-7 border border-white/10 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C17B58]">
                   <Compass className="w-4 h-4 text-[#C17B58]" />
-                  <span className="uppercase tracking-wider font-semibold">Headquarters &amp; Maritime Port</span>
+                  <span className="uppercase tracking-wider font-semibold">Registered HQ &amp; Maritime Port</span>
                 </div>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-400/15 px-2.5 py-0.5 rounded-full border border-emerald-400/30">
-                  Chennai Hub · INMAA
+                  Tamil Nadu · INMAA
                 </span>
               </div>
 
               {/* Embedded Google Map */}
               <div className="relative h-48 rounded-2xl overflow-hidden border border-white/20 shadow-xl bg-[#0E333C]">
                 <iframe
-                  title="ATLANTA Headquarters Location Map - Valasaravakkam, Chennai"
-                  src="https://maps.google.com/maps?q=Valasaravakkam%2C%20Chennai%2C%20Tamil%20Nadu%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  title="ATLANTA EXPORTS Location Map - Chidambaram, Cuddalore, Tamil Nadu"
+                  src="https://maps.google.com/maps?q=Chidambaram%2C%20Cuddalore%2C%20Tamil%20Nadu%20608001%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) contrast(110%) brightness(85%)" }}
@@ -210,9 +210,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 />
               </div>
 
-              <div className="flex justify-between items-center text-[11px] font-sans text-slate-400 pt-1">
-                <span>Valasaravakkam, Chennai: 13.0403° N, 80.1723° E</span>
-                <span className="text-emerald-400 font-semibold">Port: Chennai / Ennore</span>
+              <div className="flex flex-wrap justify-between items-center gap-2 text-[11px] font-sans text-slate-400 pt-1">
+                <span>Chidambaram, Cuddalore: 11.3982° N, 79.6954° E</span>
+                <span className="text-emerald-400 font-semibold">IEC: JXSPS8773N · GSTIN: 33JXSPS8773N1ZZ</span>
               </div>
             </div>
 

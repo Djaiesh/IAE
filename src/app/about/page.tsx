@@ -5,87 +5,62 @@ import { PageHeroVideo } from "@/components/media/PageHeroVideo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
   ShieldCheck,
-  Ship,
   Warehouse,
-  Award,
   Globe,
   ArrowRight,
   Anchor,
-  Clock,
   CheckCircle2,
-  Calendar,
+  Compass,
+  Target,
+  FileCheck2,
+  Building2,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Indian Agricultural Export Company | APEDA & FSSAI Certified | ATLANTA",
+  title: "About ATLANTA EXPORTS | IEC, GST, APEDA, Coconut Board & MSME Certified",
   description:
-    "Learn about ATLANTA Import and Export, an APEDA & FSSAI registered Indian agro-export trading house headquartered in Chennai. Direct origin sourcing of lab-tested spices, hydro-cooled vegetables, and Global-GAP certified fruits shipped to 50+ international seaports.",
+    "Learn about ATLANTA EXPORTS (ATLANTA Import and Export), a Government of India IEC, GST, APEDA, Coconut Development Board, and MSME registered agricultural export house based in Chidambaram, Tamil Nadu.",
   keywords: [
+    "ATLANTA EXPORTS Chidambaram",
+    "APEDA certified exporter Tamil Nadu",
+    "Coconut Development Board registered exporter",
+    "MSME agro export India",
+    "DGFT IEC registered spice vegetable exporter",
     "Indian agricultural export company",
-    "APEDA certified exporter Chennai",
-    "FSSAI licensed food export India",
-    "agro commodity trading house India",
-    "direct farmgate procurement exporter",
-    "cold chain ocean export Chennai port",
   ],
 };
 
 export default function AboutPage() {
   const milestones = [
     {
-      year: "2012",
-      title: "Founding & Coastal Farmgate Sourcing",
+      year: "Jun 2024",
+      title: "DGFT Importer-Exporter Code (IEC: JXSPS8773N)",
       description:
-        "Established direct procurement networks with agricultural co-operatives across Maharashtra and Kerala, prioritizing high-curcumin turmeric and export-grade red onions.",
+        "Officially licensed by the Directorate General of Foreign Trade (Addl. DGFT Chennai) under Ministry of Commerce & Industry to execute global B2B agricultural exports.",
     },
     {
-      year: "2015",
-      title: "First Trans-Oceanic Reefer Shipments",
+      year: "Jul 2024",
+      title: "GST Registration & Regulatory Onboarding",
       description:
-        "Inaugurated dedicated containerized shipments to Rotterdam and Jebel Ali, proving zero-spoilage transit times via calibrated hydro-cooling protocols.",
+        "Registered under Form GST REG-06 (GSTIN: 33JXSPS8773N1ZZ) for ATLANTA EXPORTS at Chidambaram, Tamil Nadu, establishing full tax and export invoice compliance.",
     },
     {
-      year: "2018",
-      title: "MIDC Dindori Packhouse Facility",
+      year: "2024–2025",
+      title: "APEDA, Coconut Development Board & MSME Accreditation",
       description:
-        "Commissioned our 45,000 sq.ft. centralized packing and cold-chain hub in Nashik, equipped with optical weight sorters and pre-cooling bays.",
+        "Onboarded across APEDA (horticulture & agro commodities), Coconut Development Board (CDB), and Ministry of MSME Udyam registration to widen certified product categories.",
     },
     {
-      year: "2021",
-      title: "GlobalG.A.P. & APEDA Registered Exporter",
+      year: "2025+",
+      title: "Direct Farm-to-Port Cold Chain & Global Seaport Corridors",
       description:
-        "Achieved comprehensive certification audits across farm assurance, phytosanitary quarantine clearance, and ISO 22000 FSMS management.",
-    },
-    {
-      year: "2024+",
-      title: "Real-Time Reefer Telemetry & 50+ Ports",
-      description:
-        "Deployed IoT-enabled satellite temperature tracking across all container lots, delivering verifiable provenance to importers across Europe, the Gulf, and the Americas.",
+        "Scaled direct farmgate sourcing across Tamil Nadu, Maharashtra, Andhra Pradesh, and Kerala with lab-verified spice, vegetable, coconut, and tropical fruit dispatches.",
     },
   ];
 
-  const leadership = [
-    {
-      title: "Director of Ocean Logistics",
-      name: "Capt. R. Deshmukh",
-      role: "Maritime Operations (Demo Entity)",
-      bio: "Over two decades directing deep-sea container stowage, port demurrage mitigation, and liner contract negotiations across Western Indian seaports.",
-    },
-    {
-      title: "Chief Agronomist & Quality Officer",
-      name: "Dr. V. Kurian",
-      role: "Phytosanitary Protocol (Demo Entity)",
-      bio: "Former horticultural research consultant specializing in GlobalG.A.P. traceability, pre-harvest pesticide screening, and cold-chain physiological decay prevention.",
-    },
-    {
-      title: "Head of International Trade Compliance",
-      name: "Ms. P. Nair",
-      role: "IncoTerms & Contracts (Demo Entity)",
-      bio: "Directs consular trade documentation, IncoTerms 2020 regulatory adherence, APEDA export quotas, and electronic bills of lading.",
-    },
-  ];
+  const { legalRegistrations, visionAndMission, complianceCertifications } = SITE_CONFIG;
 
   return (
     <div className="bg-transparent text-cream min-h-screen relative z-10">
@@ -93,16 +68,16 @@ export default function AboutPage() {
       <PageHeroVideo
         videoSrc="/video/about_page_video.mp4"
         badgeIcon={<Anchor className="w-3.5 h-3.5 text-saffron" />}
-        badgeText={`${SITE_CONFIG.brandMark} • Corporate Profile & Origins`}
+        badgeText={`${SITE_CONFIG.brandMark} • Corporate Profile, Vision & Credentials`}
         title="Bridging Provenance Fields With"
         highlightedTitle="Global Deep-Water Seaports"
-        description={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}. Headquartered in Valasaravakkam, Chennai with direct export access to major Indian deepwater seaports and processing packhouses across agricultural hinterlands.`}
+        description={`${SITE_CONFIG.name} (${legalRegistrations.tradeName}) — ${SITE_CONFIG.tagline}. Registered at Chidambaram, Cuddalore, Tamil Nadu with full DGFT IEC, GST, APEDA, Coconut Board, and MSME export credentials.`}
         breadcrumbs={[{ label: "About" }]}
         metrics={[
-          { value: "2012", label: "Founded in Chennai" },
-          { value: "50+", label: "Global Berths Served" },
-          { value: "100%", label: "Direct Farmgate Custody" },
-          { value: "0-Spoil", label: "Cold-Chain Standard" },
+          { value: "2024", label: "IEC & GST Registered" },
+          { value: "5 Boards", label: "Govt. Accreditations" },
+          { value: "100%", label: "Farm-to-Port Traceability" },
+          { value: "Tamil Nadu", label: "Chidambaram · Chennai Corridor" },
         ]}
         primaryCtaText="Explore Export Process"
         primaryCtaHref="/export-process"
@@ -112,8 +87,85 @@ export default function AboutPage() {
 
       <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
 
-        {/* 2. Editorial Company Story Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-28">
+        {/* 2. Vision & Mission Showcase (Realistic & Export-Focused) */}
+        <div className="mb-20 sm:mb-28" data-reveal="up">
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow block mb-2 text-saffron">Purpose & Direction</span>
+            <h2 className="section-title text-cream">
+              Our Vision &amp; Mission
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            {/* Vision Card */}
+            <div className="lg:col-span-5 glass rounded-3xl sm:rounded-4xl p-6 sm:p-10 border border-[#C17B58]/35 bg-gradient-to-br from-[#0E333C]/90 to-[#061820]/95 flex flex-col justify-between shadow-float">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-[#C17B58]/15 border border-[#C17B58]/40 flex items-center justify-center text-[#C17B58] mb-6">
+                  <Compass className="w-6 h-6" />
+                </div>
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#C17B58] font-bold block mb-2">
+                  Our Vision
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-white font-normal leading-snug mb-4">
+                  Transparent Farm-Direct Trade Across Borders
+                </h3>
+                <p className="font-sans text-sm sm:text-base text-slate-200 font-light leading-relaxed">
+                  {visionAndMission.vision}
+                </p>
+              </div>
+              <div className="mt-8 pt-4 border-t border-white/10 text-xs font-mono text-[#C17B58]">
+                {legalRegistrations.tradeName} · Tamil Nadu, India
+              </div>
+            </div>
+
+            {/* Mission Card */}
+            <div className="lg:col-span-7 glass rounded-3xl sm:rounded-4xl p-6 sm:p-10 border border-white/15 flex flex-col justify-between shadow-float">
+              <div>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
+                    <Target className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">
+                      Our Mission
+                    </span>
+                    <h3 className="font-display text-xl sm:text-2xl text-white font-normal">
+                      Consistent Quality, Verified Paperwork, Fair Origin
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="font-sans text-xs sm:text-sm text-slate-300 font-light leading-relaxed mb-6">
+                  {visionAndMission.missionHeadline}
+                </p>
+
+                <div className="space-y-4">
+                  {visionAndMission.missionPoints.map((point, idx) => (
+                    <div
+                      key={point.title}
+                      className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-[#C17B58]/20 border border-[#C17B58]/40 text-[#C17B58] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <h4 className="font-sans text-sm font-semibold text-white mb-1">
+                          {point.title}
+                        </h4>
+                        <p className="font-sans text-xs text-slate-300 font-light leading-relaxed">
+                          {point.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Editorial Company Story Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-24 sm:mb-28">
           <div className="lg:col-span-6 space-y-6 font-sans text-sm sm:text-base text-foam/80 font-light leading-relaxed" data-reveal="right">
             <span className="eyebrow text-saffron block mb-1">Our Origins & Purpose</span>
             <h2 className="font-display text-2xl sm:text-4xl text-cream font-normal leading-tight">
@@ -226,12 +278,12 @@ export default function AboutPage() {
               Milestones in Global Agro-Logistics
             </h2>
             <p className="font-sans text-sm text-foam/75 font-light mt-3">
-              A decade of engineering reliable agricultural supply lines between Indian farms and world markets.
+              Key milestones from statutory export licensing to farm-direct international shipments.
             </p>
           </div>
 
           <div className="relative border-l border-white/15 ml-3 sm:ml-8 pl-5 sm:pl-10 space-y-8 sm:space-y-12">
-            {milestones.map((m, index) => (
+            {milestones.map((m) => (
               <div key={m.year} className="relative group">
                 {/* Milestone Node */}
                 <div className="absolute -left-[27px] sm:-left-[47px] top-1 w-5 sm:w-6 h-5 sm:h-6 rounded-full bg-navy border-2 border-saffron flex items-center justify-center shadow-glow">
@@ -256,38 +308,91 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* 5. Executive Leadership & Governance */}
-        <div className="glass rounded-4xl p-8 sm:p-12 mb-20 border border-white/10 shadow-float" data-reveal="up">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/10">
+        {/* 5. Statutory Credentials & Verified Export Registrations (1-Page Certificate Summary) */}
+        <div className="glass rounded-3xl sm:rounded-4xl p-6 sm:p-10 lg:p-12 mb-20 border border-white/15 shadow-float" data-reveal="up">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
             <div>
-              <span className="eyebrow text-saffron block mb-1">Corporate Stewardship</span>
+              <span className="eyebrow text-saffron block mb-1">Statutory Compliance &amp; Registrations</span>
               <h2 className="font-display text-2xl sm:text-3xl text-cream font-normal">
-                Executive Leadership & Operations Desk
+                Official Government Export Credentials
               </h2>
             </div>
-            <span className="text-xs font-sans font-semibold bg-saffron/15 text-saffron-light border border-saffron/30 px-4 py-1.5 rounded-full self-start sm:self-auto">
-              Verified Entity Placeholder
+            <span className="inline-flex items-center gap-2 text-xs font-sans font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-4 py-1.5 rounded-full self-start sm:self-auto">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Active Govt. Registered Exporter
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans text-xs">
-            {leadership.map((leader) => (
+          {/* Primary Legal Entity Summary Strip (GST Page 1 + IEC Page 1) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="p-4 rounded-2xl bg-[#061820]/85 border border-white/10">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase text-[#C17B58] mb-1">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Registered Trade Name</span>
+              </div>
+              <div className="text-sm font-semibold text-white">{legalRegistrations.tradeName}</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                {legalRegistrations.constitution} · {legalRegistrations.legalName}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#061820]/85 border border-white/10">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase text-[#C17B58] mb-1">
+                <FileCheck2 className="w-3.5 h-3.5" />
+                <span>DGFT IEC Code</span>
+              </div>
+              <div className="text-sm font-mono font-bold text-white">{legalRegistrations.iecNumber}</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                Issued {legalRegistrations.iecIssueDate} · Addl. DGFT Chennai
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#061820]/85 border border-white/10">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase text-[#C17B58] mb-1">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>GSTIN (Form GST REG-06)</span>
+              </div>
+              <div className="text-sm font-mono font-bold text-white">{legalRegistrations.gstin}</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                Effective {legalRegistrations.gstIssueDate} · Regular
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#061820]/85 border border-white/10">
+              <div className="flex items-center gap-2 text-[11px] font-mono uppercase text-[#C17B58] mb-1">
+                <Globe className="w-3.5 h-3.5" />
+                <span>Principal Business Office</span>
+              </div>
+              <div className="text-xs font-medium text-white leading-relaxed">
+                47F, Kumaran Street, Chidambaram, Cuddalore, Tamil Nadu 608001
+              </div>
+            </div>
+          </div>
+
+          {/* All Registered Statutory Authorities Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 font-sans text-xs">
+            {complianceCertifications.map((cert) => (
               <div
-                key={leader.name}
-                className="p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-saffron/30 transition-colors"
+                key={cert.code}
+                className="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between hover:border-[#C17B58]/50 transition-colors"
               >
                 <div>
-                  <span className="text-saffron font-bold uppercase tracking-wider block mb-1 text-[11px]">
-                    {leader.title}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[#C17B58] font-mono font-bold uppercase tracking-wider text-xs">
+                      {cert.code}
+                    </span>
+                    <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                      {cert.status}
+                    </span>
+                  </div>
+                  <h3 className="text-white text-base font-display font-medium mb-1">
+                    {cert.name}
+                  </h3>
+                  <span className="text-slate-400 text-[11px] block mb-3 leading-snug">
+                    {cert.authority}
                   </span>
-                  <span className="text-cream text-lg font-display block mb-1">
-                    {leader.name}
-                  </span>
-                  <span className="text-foam/50 text-[11px] block mb-3 font-mono">
-                    {leader.role}
-                  </span>
-                  <p className="font-light text-foam/75 leading-relaxed text-xs">
-                    {leader.bio}
+                  <p className="font-light text-slate-300 leading-relaxed text-xs">
+                    {cert.scope}
                   </p>
                 </div>
               </div>

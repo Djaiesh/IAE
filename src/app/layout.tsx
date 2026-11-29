@@ -79,13 +79,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         url: baseUrl,
         logo: `${baseUrl}/images/atlanta-logo.jpg`,
         description:
-          "Government of India APEDA, FSSAI, and Global-GAP accredited premier international exporter of single-origin spices, hydro-cooled fresh vegetables, and tropical fruits with end-to-end cold chain sea freight.",
+          "Government of India DGFT IEC, GST, APEDA, Coconut Development Board, and MSME registered international exporter of single-origin spices, hydro-cooled fresh vegetables, coconut produce, and tropical fruits.",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Valasaravakkam",
-          addressLocality: "Chennai",
+          streetAddress: "47F, Kumaran Street, Chidambaram",
+          addressLocality: "Cuddalore",
           addressRegion: "Tamil Nadu",
-          postalCode: "600087",
+          postalCode: "608001",
           addressCountry: "IN",
         },
         contactPoint: [

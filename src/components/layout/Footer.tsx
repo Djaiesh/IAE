@@ -119,7 +119,7 @@ export function Footer() {
 
             <div className="flex items-center gap-2 text-xs text-emerald-300 pt-1">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>APEDA · FSSAI · US-FDA · Global-GAP Export Supply Chains</span>
+              <span>IEC · GSTIN · APEDA · Coconut Board · MSME · FSSAI</span>
             </div>
           </div>
 
@@ -171,7 +171,7 @@ export function Footer() {
                 {t("section.headquarters", "Headquarters & Location")}
               </h3>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Valasaravakkam,+Chennai,+Tamil+Nadu,+India"
+                href="https://www.google.com/maps/search/?api=1&query=47F+Kumaran+Street,+Chidambaram,+Cuddalore,+Tamil+Nadu+608001,+India"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[11px] text-[#C17B58] hover:underline flex items-center gap-1"
@@ -186,8 +186,8 @@ export function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C17B58] shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
-                  <strong className="text-white block font-semibold">ATLANTA Import and Export</strong>
-                  <span>Valasaravakkam, Chennai, Tamil Nadu 600087, India</span>
+                  <strong className="text-white block font-semibold">ATLANTA EXPORTS (ATLANTA Import and Export)</strong>
+                  <span>{SITE_CONFIG.legalRegistrations.registeredPrincipalAddress}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 pt-1 text-slate-300">
@@ -205,8 +205,8 @@ export function Footer() {
             {/* Embedded Google Map */}
             <div className="relative w-full h-44 rounded-2xl overflow-hidden border border-[#B8D0CE]/20 shadow-xl bg-[#0E333C]">
               <iframe
-                title="ATLANTA Headquarters Location Map - Valasaravakkam, Chennai, Tamil Nadu"
-                src="https://maps.google.com/maps?q=Valasaravakkam%2C%20Chennai%2C%20Tamil%20Nadu%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                title="ATLANTA Headquarters Location Map - Chidambaram, Cuddalore, Tamil Nadu"
+                src="https://maps.google.com/maps?q=Chidambaram%2C%20Cuddalore%2C%20Tamil%20Nadu%20608001%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) contrast(110%) brightness(85%)" }}

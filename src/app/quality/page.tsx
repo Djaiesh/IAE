@@ -226,11 +226,11 @@ export default function QualityPage() {
             <div>
               <span className="eyebrow text-saffron block mb-1">Audited Compliance Registry</span>
               <h2 className="font-display text-2xl sm:text-3xl text-cream font-normal">
-                International Export Certifications
+                Statutory &amp; Export Registrations
               </h2>
             </div>
-            <span className="text-xs font-sans font-semibold bg-saffron/15 text-saffron-light border border-saffron/30 px-4 py-1.5 rounded-full self-start sm:self-auto">
-              Verified Compliance Standards
+            <span className="text-xs font-sans font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-4 py-1.5 rounded-full self-start sm:self-auto">
+              IEC · GSTIN · APEDA · Coconut Board · MSME
             </span>
           </div>
 
