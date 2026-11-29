@@ -63,14 +63,15 @@ export function Navbar() {
             <div className="flex items-center gap-2 sm:gap-2.5 justify-start shrink-0">
               <Link href="/" aria-label="ATLANTA Import and Export Home" className="flex items-center gap-2 sm:gap-2.5 group">
                 <div
-                  className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md group-hover:border-[#C17B58] transition-all flex items-center justify-center p-1 shrink-0"
-                  style={{ backgroundColor: "#0d1017" }}
+                  className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md group-hover:border-[#C17B58] transition-all flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: "#2d0710" }}
                 >
                   <Image
-                    src="/images/atlanta-logo.jpg"
+                    src="/new_logo.png"
                     alt="ATLANTA Logo"
                     fill
-                    className="object-contain p-0.5"
+                    className="object-cover"
+                    style={{ transform: "scale(1.85) translateY(7%)" }}
                     sizes="40px"
                     priority
                   />
@@ -167,14 +168,15 @@ export function Navbar() {
           <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md flex items-center justify-center p-0.5 shrink-0"
-                style={{ backgroundColor: "#0d1017" }}
+                className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C17B58]/60 shadow-md flex items-center justify-center shrink-0"
+                style={{ backgroundColor: "#2d0710" }}
               >
                 <Image
-                  src="/images/atlanta-logo.jpg"
+                  src="/new_logo.png"
                   alt="ATLANTA Logo"
                   fill
-                  className="object-contain"
+                  className="object-cover"
+                  style={{ transform: "scale(1.85) translateY(7%)" }}
                   sizes="36px"
                 />
               </div>

@@ -30,12 +30,16 @@ export function LanguageTransitionLoader({
 
       <div className="relative flex flex-col items-center text-center px-6 py-8 rounded-3xl bg-[#0E333C]/90 border border-[#C17B58]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] max-w-sm w-[90%]">
         {/* Pulsing Brand Logo in Circle */}
-        <div className="relative w-16 h-16 rounded-full border-2 border-[#C17B58] overflow-hidden shadow-[0_0_25px_rgba(193,123,88,0.4)] flex items-center justify-center p-1.5 mb-5 bg-[#0d1017]">
+        <div
+          className="relative w-16 h-16 rounded-full border-2 border-[#C17B58] overflow-hidden shadow-[0_0_25px_rgba(193,123,88,0.4)] flex items-center justify-center mb-5"
+          style={{ backgroundColor: "#2d0710" }}
+        >
           <Image
-            src="/images/atlanta-logo.jpg"
+            src="/new_logo.png"
             alt="ATLANTA Crest"
             fill
-            className="object-contain p-1"
+            className="object-cover"
+            style={{ transform: "scale(1.85) translateY(7%)" }}
             sizes="64px"
             priority
           />

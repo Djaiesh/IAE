@@ -63,14 +63,15 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div
-                className="relative w-12 h-12 rounded-full border border-[#C17B58]/60 overflow-hidden shadow-md group-hover:border-[#C17B58] transition-all flex items-center justify-center p-1"
-                style={{ backgroundColor: "#0d1017" }}
+                className="relative w-12 h-12 rounded-full border border-[#C17B58]/60 overflow-hidden shadow-md group-hover:border-[#C17B58] transition-all flex items-center justify-center shrink-0"
+                style={{ backgroundColor: "#2d0710" }}
               >
                 <Image
-                  src="/images/atlanta-logo.jpg"
+                  src="/new_logo.png"
                   alt="ATLANTA Logo"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-cover"
+                  style={{ transform: "scale(1.85) translateY(7%)" }}
                   sizes="48px"
                 />
               </div>

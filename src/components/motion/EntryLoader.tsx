@@ -7,7 +7,7 @@ export function EntryLoader() {
   const [visible, setVisible] = useState(true);
   const [fadingOut, setFadingOut] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [videoSrc, setVideoSrc] = useState<string>("/video/entry_video_horizontal.mp4");
+  const [videoSrc, setVideoSrc] = useState<string>("/new_entry_video.mp4");
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasStartedRef = useRef(false);
@@ -55,7 +55,7 @@ export function EntryLoader() {
     setVideoSrc(
       isMobile
         ? "/video/entry_video_vertical.mp4"
-        : "/video/entry_video_horizontal.mp4"
+        : "/new_entry_video.mp4"
     );
 
     const handlePageShow = (e: PageTransitionEvent) => {
@@ -204,10 +204,10 @@ export function EntryLoader() {
       }
     }, 500);
 
-    // Hard safety timeout (10.5s) so site is never blocked indefinitely
+    // Hard safety timeout (13s, allowing full 10s horizontal video + buffering) so site is never blocked indefinitely
     const safetyTimer = setTimeout(() => {
       dismissLoader();
-    }, 10500);
+    }, 13000);
 
     return () => {
       clearTimeout(safetyTimer);
