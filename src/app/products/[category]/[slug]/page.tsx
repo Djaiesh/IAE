@@ -354,7 +354,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             <p className="mt-8 text-xs font-sans text-foam/50 leading-relaxed font-light">
-              * Note: Sample parameter limits shown for demonstration purposes. Batch-specific Certificates of Analysis (COA) issued by NABL-accredited test laboratories are attached to each commercial export shipment bill of lading.
+              * Standard export specification range. Batch-specific Certificates of Analysis (COA) issued by NABL-accredited test laboratories accompany every commercial export bill of lading.
             </p>
           </div>
         )}
