@@ -45,8 +45,8 @@ export function Footer() {
       <div className="w-full h-px bg-gradient-to-r from-transparent via-[#C17B58]/50 to-transparent" />
 
       {/* Main Multi-Column Grid */}
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="relative w-full px-5 sm:px-8 lg:px-10 xl:px-12 2xl:px-14 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
 
           {/* ── Col 1: Brand & Market Intelligence (4 cols) ── */}
           <div className="lg:col-span-4 space-y-5">
@@ -113,7 +113,7 @@ export function Footer() {
           </div>
 
           {/* ── Col 2: Navigation (2 cols) ── */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:justify-self-center">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
               {t("nav.navigation", "Navigation")}
             </h3>
@@ -129,7 +129,7 @@ export function Footer() {
           </div>
 
           {/* ── Col 3: Commodities (2 cols) ── */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:justify-self-center">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58] mb-5 block">
               {t("section.commodities", "Commodities")}
             </h3>
@@ -138,7 +138,7 @@ export function Footer() {
                 <li key={cat.id}>
                   <Link
                     href={`/products/${cat.slug}`}
-                    className="text-slate-300 hover:text-white transition-colors flex items-center justify-between group py-0.5"
+                    className="text-slate-300 hover:text-white transition-colors flex items-center justify-between gap-4 group py-0.5"
                   >
                     <span>{cat.name}</span>
                     <span className="text-[10px] text-[#C17B58] opacity-0 group-hover:opacity-100 transition-opacity">→</span>
@@ -154,7 +154,7 @@ export function Footer() {
           </div>
 
           {/* ── Col 4: Registered Office & Interactive Location Map (4 cols) ── */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 lg:w-full lg:max-w-lg lg:ml-auto space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#C17B58]">
                 {t("section.headquarters", "Headquarters & Location")}
@@ -211,23 +211,24 @@ export function Footer() {
 
       {/* Legal Strip & Back to Top */}
       <div className="border-t border-[#B8D0CE]/15 py-4 bg-[#041117]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
+        <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-12 2xl:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
           <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}</span>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-right">
-            <span className="text-slate-400 text-[11px] leading-relaxed flex items-center gap-1.5 flex-wrap justify-center sm:justify-end">
-              <span>Built by</span>
+            <span className="text-slate-400 text-[11px] leading-relaxed">
+              Built by{" "}
               <a
                 href="https://www.instagram.com/freelancexpress_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 translate="no"
-                className="notranslate inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#C17B58]/15 hover:bg-[#C17B58]/25 border border-[#C17B58]/40 hover:border-[#C17B58] text-[#C17B58] hover:text-white font-semibold transition-all shadow-sm hover:scale-105 active:scale-95 group cursor-pointer"
+                className="notranslate text-[#C17B58] hover:text-[#E09B78] hover:underline underline-offset-4 font-semibold transition-colors cursor-pointer"
                 aria-label="Visit freelanceXpress on Instagram"
               >
-                <span>freelanceXpress</span>
-                <span className="text-[10px] opacity-70 group-hover:opacity-100 transition-opacity">↗</span>
+                freelanceXpress
               </a>
-              <span className="hidden md:inline">— Empowering Global Commerce with High-Performance Digital Solutions</span>
+              <span className="hidden md:inline">
+                {" "}— Empowering Global Commerce with High-Performance Digital Solutions
+              </span>
             </span>
             <button
               onClick={scrollToTop}
