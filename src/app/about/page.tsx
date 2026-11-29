@@ -401,7 +401,7 @@ export default function AboutPage() {
         </div>
 
         {/* 6. CTA to Contact */}
-        <div className="text-center p-12 rounded-4xl glass border border-white/10" data-reveal="up">
+        <div className="text-center p-6 sm:p-12 rounded-3xl sm:rounded-4xl glass border border-white/10" data-reveal="up">
           <h2 className="font-display text-2xl sm:text-4xl text-cream font-normal mb-4">
             Discuss Your Import Procurement Schedule
           </h2>

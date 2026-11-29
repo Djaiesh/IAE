@@ -222,8 +222,10 @@ export function Footer() {
 
       {/* Legal Strip & Back to Top */}
       <div className="border-t border-[#B8D0CE]/15 py-4 bg-[#041117]">
-        <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-12 2xl:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
-          <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}</span>
+        <div className="w-full px-3 sm:px-8 lg:px-10 xl:px-12 2xl:px-14 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
+          <span className="text-[9.5px] sm:text-xs tracking-tight sm:tracking-normal whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. {t("section.allRightsReserved", "ALL RIGHTS RESERVED.")}
+          </span>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-right">
             <span className="text-slate-400 text-[11px] leading-relaxed">
               Built by{" "}

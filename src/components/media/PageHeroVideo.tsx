@@ -125,9 +125,9 @@ export function PageHeroVideo({
 
         <div className="max-w-4xl" data-reveal="up">
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-saffron/40 bg-saffron/15 text-saffron mb-4 sm:mb-6 backdrop-blur-md shadow-sm">
-            {badgeIcon || <Sparkles className="w-3.5 h-3.5" />}
-            <span className="eyebrow text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-saffron">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full border border-saffron/40 bg-saffron/15 text-saffron mb-4 sm:mb-6 backdrop-blur-md shadow-sm max-w-full">
+            <span className="shrink-0">{badgeIcon || <Sparkles className="w-3.5 h-3.5" />}</span>
+            <span className="eyebrow text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-saffron leading-snug">
               {badgeText}
             </span>
           </div>

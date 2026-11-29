@@ -183,32 +183,32 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
               </div>
 
-              <div className="absolute bottom-5 left-5 right-5 bg-abyss/90 backdrop-blur-xl p-4 rounded-3xl border border-white/15 flex items-center justify-between text-xs font-sans text-foam z-10">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-abyss/90 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs font-sans text-foam z-10">
                 <span className="flex items-center gap-2 text-saffron font-medium">
-                  <ShieldCheck className="w-4 h-4" /> Lab Certified Phytosanitary
+                  <ShieldCheck className="w-4 h-4 shrink-0" /> Lab Certified Phytosanitary
                 </span>
                 <span className="font-semibold text-cream">FOB / CIF Ready</span>
               </div>
             </div>
 
             {/* Quick Export Logistics Snippet */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {product.storageTemp && (
-                <div className="p-4 rounded-3xl glass border border-white/8 text-xs font-sans">
+                <div className="p-4 rounded-2xl sm:rounded-3xl glass border border-white/8 text-xs font-sans">
                   <span className="text-foam/50 flex items-center gap-1.5 mb-1">
                     <Thermometer className="w-3.5 h-3.5 text-saffron shrink-0" /> Temp Setpoint
                   </span>
-                  <span className="text-cream font-medium block truncate">
+                  <span className="text-cream font-medium block break-words">
                     {product.storageTemp}
                   </span>
                 </div>
               )}
               {product.shelfLife && (
-                <div className="p-4 rounded-3xl glass border border-white/8 text-xs font-sans">
+                <div className="p-4 rounded-2xl sm:rounded-3xl glass border border-white/8 text-xs font-sans">
                   <span className="text-foam/50 flex items-center gap-1.5 mb-1">
                     <Clock className="w-3.5 h-3.5 text-teal shrink-0" /> Transit Shelf-Life
                   </span>
-                  <span className="text-cream font-medium block truncate">
+                  <span className="text-cream font-medium block break-words">
                     {product.shelfLife}
                   </span>
                 </div>
@@ -231,35 +231,35 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Primary Trade Parameters Table */}
-            <div className="glass rounded-4xl border border-white/10 divide-y divide-white/8 text-xs sm:text-sm font-sans overflow-hidden">
+            <div className="glass rounded-3xl sm:rounded-4xl border border-white/10 divide-y divide-white/8 text-xs sm:text-sm font-sans overflow-hidden">
               {product.origin && (
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-foam/60">Direct Origin / Region:</span>
-                  <span className="text-cream font-medium text-right">{product.origin}</span>
+                <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
+                  <span className="text-foam/60 shrink-0">Direct Origin / Region:</span>
+                  <span className="text-cream font-medium sm:text-right break-words">{product.origin}</span>
                 </div>
               )}
               {product.grade && (
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-foam/60">Standard Export Grade:</span>
-                  <span className="text-saffron-light font-bold text-right">{product.grade}</span>
+                <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
+                  <span className="text-foam/60 shrink-0">Standard Export Grade:</span>
+                  <span className="text-saffron-light font-bold sm:text-right break-words">{product.grade}</span>
                 </div>
               )}
               {product.packaging && (
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-foam/60">Export Packaging:</span>
-                  <span className="text-cream text-right max-w-xs">{product.packaging}</span>
+                <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
+                  <span className="text-foam/60 shrink-0">Export Packaging:</span>
+                  <span className="text-cream sm:text-right sm:max-w-xs break-words">{product.packaging}</span>
                 </div>
               )}
               {product.moq && (
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-foam/60">Minimum Order (MOQ):</span>
-                  <span className="text-saffron font-bold text-right">{product.moq}</span>
+                <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
+                  <span className="text-foam/60 shrink-0">Minimum Order (MOQ):</span>
+                  <span className="text-saffron font-bold sm:text-right break-words">{product.moq}</span>
                 </div>
               )}
               {product.containerLoading && (
-                <div className="p-4 flex justify-between items-center">
-                  <span className="text-foam/60">Container Payload:</span>
-                  <span className="text-cream text-right max-w-xs">{product.containerLoading}</span>
+                <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
+                  <span className="text-foam/60 shrink-0">Container Payload:</span>
+                  <span className="text-cream sm:text-right sm:max-w-xs break-words">{product.containerLoading}</span>
                 </div>
               )}
             </div>
@@ -328,27 +328,27 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Detailed Laboratory Specification Assay Table */}
         {product.specification && (
-          <div className="glass rounded-4xl p-8 sm:p-12 mb-16 border border-white/10 shadow-float" data-reveal="up">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-white/10">
+          <div className="glass rounded-3xl sm:rounded-4xl p-5 sm:p-12 mb-16 border border-white/10 shadow-float" data-reveal="up">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-white/10">
               <div>
                 <span className="eyebrow text-saffron block mb-1">Chemical & Physical Assay</span>
                 <h2 className="font-display text-2xl sm:text-3xl text-cream font-normal mt-1">
                   Technical Specifications & Tolerances
                 </h2>
               </div>
-              <span className="text-xs font-sans text-teal bg-teal/15 border border-teal/30 px-4 py-1.5 rounded-full font-semibold">
+              <span className="text-xs font-sans text-teal bg-teal/15 border border-teal/30 px-4 py-1.5 rounded-full font-semibold self-start sm:self-auto">
                 Standard: ISO / FSSAI / ASTA Compliant
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
               {Object.entries(product.specification).map(([parameter, value]) => (
                 <div
                   key={parameter}
-                  className="p-4 rounded-2xl bg-white/5 border border-white/8 flex justify-between items-center text-xs sm:text-sm font-sans"
+                  className="p-4 rounded-2xl bg-white/5 border border-white/8 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4 text-xs sm:text-sm font-sans"
                 >
                   <span className="text-foam/70">{parameter}</span>
-                  <span className="text-cream font-bold text-right">{value}</span>
+                  <span className="text-cream font-bold sm:text-right break-words">{value}</span>
                 </div>
               ))}
             </div>

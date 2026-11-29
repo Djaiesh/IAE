@@ -221,31 +221,31 @@ export default function QualityPage() {
         </div>
 
         {/* 4. Certifications & Statutory Registrations Grid */}
-        <div className="p-8 sm:p-12 rounded-4xl glass mb-20 border border-white/10 shadow-float" data-reveal="up">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/10">
+        <div className="p-5 sm:p-12 rounded-3xl sm:rounded-4xl glass mb-20 border border-white/10 shadow-float" data-reveal="up">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-white/10">
             <div>
               <span className="eyebrow text-saffron block mb-1">Audited Compliance Registry</span>
               <h2 className="font-display text-2xl sm:text-3xl text-cream font-normal">
                 Statutory &amp; Export Registrations
               </h2>
             </div>
-            <span className="text-xs font-sans font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-4 py-1.5 rounded-full self-start sm:self-auto">
+            <span className="text-xs font-sans font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-4 py-1.5 rounded-2xl sm:rounded-full self-start sm:self-auto leading-snug">
               IEC · GSTIN · APEDA · Coconut Board · MSME
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SITE_CONFIG.complianceCertifications.map((cert) => (
               <div
                 key={cert.code}
-                className="p-6 rounded-3xl border border-white/8 bg-white/5 hover:border-saffron/40 hover:bg-saffron/5 transition-all duration-300 flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-3xl border border-white/8 bg-white/5 hover:border-saffron/40 hover:bg-saffron/5 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-display text-lg font-bold text-cream">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="font-display text-base sm:text-lg font-bold text-cream">
                       {cert.code}
                     </span>
-                    <span className="text-[10px] uppercase font-sans font-bold px-2.5 py-0.5 rounded-full bg-teal/20 text-teal border border-teal/30">
+                    <span className="text-[10px] uppercase font-sans font-bold px-2.5 py-0.5 rounded-full bg-teal/20 text-teal border border-teal/30 shrink-0">
                       {cert.status}
                     </span>
                   </div>

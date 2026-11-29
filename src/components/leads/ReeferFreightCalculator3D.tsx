@@ -278,12 +278,12 @@ export function ReeferFreightCalculator3D() {
             </div>
 
             {/* 03: Container Specification & Equipment */}
-            <div className="p-6 rounded-3xl bg-[#164A55]/85 border border-white/20 backdrop-blur-2xl">
+            <div className="p-5 sm:p-6 rounded-3xl bg-[#164A55]/85 border border-white/20 backdrop-blur-2xl">
               <label className="block text-xs uppercase tracking-widest text-emerald-400 font-semibold mb-3 flex items-center gap-2">
                 <Ship className="w-3.5 h-3.5" />
                 Step 3: Container Equipment Specification
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={() => setContainerSize("20ft")}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
@@ -315,16 +315,16 @@ export function ReeferFreightCalculator3D() {
 
           {/* Interactive 3D Reefer HUD & Telemetry Output (5 Cols) */}
           <div
-            className="lg:col-span-5 sticky top-28"
+            className="lg:col-span-5 lg:sticky lg:top-28"
             style={tiltStyle}
             {...eventHandlers}
           >
-            <div className="p-7 sm:p-8 rounded-4xl bg-gradient-to-b from-[#090E1A] to-[#04070F] border border-white/15 shadow-2xl relative overflow-hidden">
+            <div className="p-5 sm:p-8 rounded-3xl sm:rounded-4xl bg-gradient-to-b from-[#090E1A] to-[#04070F] border border-white/15 shadow-2xl relative overflow-hidden">
               {/* Top Specular Sheen */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#C17B58]/10 blur-3xl pointer-events-none" />
 
               {/* HUD Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/10 mb-6">
                 <div>
                   <div className="text-[10px] uppercase font-bold tracking-widest text-[#C17B58]">
                     Sovereign Logistics Telemetry
@@ -333,21 +333,21 @@ export function ReeferFreightCalculator3D() {
                     Live CIF Quotation Card
                   </div>
                 </div>
-                <div className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5">
+                <div className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                   Verified Port Rates
                 </div>
               </div>
 
               {/* 3D Wireframe Container Visualizer Graphic */}
-              <div className="relative h-44 rounded-2xl bg-[#0E333C]/90 border border-white/20 p-4 mb-6 flex flex-col justify-between overflow-hidden">
-                <div className="flex items-center justify-between text-xs">
+              <div className="relative min-h-[11rem] rounded-2xl bg-[#0E333C]/90 border border-white/20 p-4 mb-6 flex flex-col justify-between gap-2 overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-slate-400 flex items-center gap-1.5">
-                    <Thermometer className="w-3.5 h-3.5 text-sky-400" />
+                    <Thermometer className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     Temp: <strong className="text-white font-mono">{commodity.idealTemp}</strong>
                   </span>
                   <span className="text-slate-400 flex items-center gap-1.5">
-                    <Wind className="w-3.5 h-3.5 text-emerald-400" />
+                    <Wind className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     RH: <strong className="text-white font-mono">{commodity.idealRH}</strong>
                   </span>
                 </div>

@@ -84,7 +84,7 @@ export function CategoryTiles({ className, showHeader = true }: CategoryTilesPro
                 key={cat.id}
                 href={`/products/${cat.slug}`}
                 className={cn(
-                  "group relative flex flex-col justify-between overflow-hidden rounded-4xl border min-h-[500px] p-8 sm:p-9",
+                  "group relative flex flex-col justify-between overflow-hidden rounded-3xl sm:rounded-4xl border min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] p-6 sm:p-9",
                   "bg-gradient-to-b shadow-card transition-all duration-300 ease-out",
                   "hover:scale-[1.02] hover:shadow-[0_24px_64px_rgba(4,13,24,0.9)] active:scale-[0.99]",
                   gradientClasses

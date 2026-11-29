@@ -115,11 +115,11 @@ export default function ExportProcessPage() {
 
                   {/* Step Details & Verification Check Badge */}
                   <div className="flex-1 space-y-3 font-sans">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="font-display text-2xl text-cream font-normal">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                      <h2 className="font-display text-xl sm:text-2xl text-cream font-normal leading-snug">
                         {step.title}
                       </h2>
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-saffron/15 text-saffron-light border border-saffron/30">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-saffron/15 text-saffron-light border border-saffron/30 shrink-0">
                         Stage 0{index + 1}
                       </span>
                     </div>
@@ -133,11 +133,11 @@ export default function ExportProcessPage() {
                     </p>
 
                     {/* Verification Check Badge */}
-                    <div className="pt-3 flex items-center gap-2 text-xs font-sans text-saffron font-semibold">
-                      <div className="w-5 h-5 rounded-full bg-saffron/15 border border-saffron/30 flex items-center justify-center text-saffron shrink-0">
+                    <div className="pt-3 flex items-start sm:items-center gap-2 text-xs font-sans text-saffron font-semibold">
+                      <div className="w-5 h-5 rounded-full bg-saffron/15 border border-saffron/30 flex items-center justify-center text-saffron shrink-0 mt-0.5 sm:mt-0">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       </div>
-                      <span className="bg-saffron/10 px-3 py-1 rounded-full border border-saffron/20">
+                      <span className="bg-saffron/10 px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full border border-saffron/20 leading-snug">
                         Verification Gate: {step.verificationCheck}
                       </span>
                     </div>
@@ -149,7 +149,7 @@ export default function ExportProcessPage() {
         </div>
 
         {/* 3. IncoTerms 2020 Summary Panel */}
-        <div className="p-8 sm:p-12 rounded-4xl glass mb-20 border border-white/10 shadow-float" data-reveal="up">
+        <div className="p-5 sm:p-12 rounded-3xl sm:rounded-4xl glass mb-20 border border-white/10 shadow-float" data-reveal="up">
           <div className="max-w-2xl mb-8">
             <span className="eyebrow text-saffron block mb-1">Commercial Contracting</span>
             <h2 className="font-display text-2xl sm:text-3xl text-cream font-normal mt-1">
@@ -160,12 +160,12 @@ export default function ExportProcessPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs font-sans">
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-saffron/30 transition-colors">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-xs font-sans">
+            <div className="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-saffron/30 transition-colors">
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="text-saffron font-bold text-sm">CIF (Cost, Insurance & Freight)</span>
-                  <span className="text-[10px] font-mono text-saffron bg-saffron/15 px-2 py-0.5 rounded-full">Recommended</span>
+                  <span className="text-[10px] font-mono text-saffron bg-saffron/15 px-2.5 py-0.5 rounded-full shrink-0">Recommended</span>
                 </div>
                 <p className="text-foam/75 font-light leading-relaxed mt-2">
                   Our premier turnkey export standard. We handle farmgate transport, customs documentation, liner ocean freight booking, and marine transit insurance directly to your specified discharge seaport.
@@ -176,11 +176,11 @@ export default function ExportProcessPage() {
               </div>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-teal/30 transition-colors">
+            <div className="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-teal/30 transition-colors">
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="text-teal font-bold text-sm">FOB (Free on Board)</span>
-                  <span className="text-[10px] font-mono text-teal bg-teal/15 px-2 py-0.5 rounded-full">JNPT / Mundra</span>
+                  <span className="text-[10px] font-mono text-teal bg-teal/15 px-2.5 py-0.5 rounded-full shrink-0">JNPT / Mundra</span>
                 </div>
                 <p className="text-foam/75 font-light leading-relaxed mt-2">
                   We deliver export-cleared container lots safely past the vessel rail at Nhava Sheva (JNPT) or Mundra Port. The consignee nominates and charters vessel space.
@@ -191,11 +191,11 @@ export default function ExportProcessPage() {
               </div>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-white/20 transition-colors">
+            <div className="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/8 flex flex-col justify-between hover:border-white/20 transition-colors">
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="text-cream font-bold text-sm">CFR (Cost & Freight)</span>
-                  <span className="text-[10px] font-mono text-cream/70 bg-white/10 px-2 py-0.5 rounded-full">Global Seaports</span>
+                  <span className="text-[10px] font-mono text-cream/70 bg-white/10 px-2.5 py-0.5 rounded-full shrink-0">Global Seaports</span>
                 </div>
                 <p className="text-foam/75 font-light leading-relaxed mt-2">
                   We manage and prepay ocean freight to the port of discharge, while marine cargo insurance is placed directly under the importing client's open policy.
@@ -209,7 +209,7 @@ export default function ExportProcessPage() {
         </div>
 
         {/* 4. Action CTA */}
-        <div className="text-center p-12 rounded-4xl glass border border-white/10" data-reveal="up">
+        <div className="text-center p-6 sm:p-12 rounded-3xl sm:rounded-4xl glass border border-white/10" data-reveal="up">
           <h2 className="font-display text-2xl sm:text-4xl text-cream font-normal mb-4">
             Request an IncoTerms Freight Quotation
           </h2>

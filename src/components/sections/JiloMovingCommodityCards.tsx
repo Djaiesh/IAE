@@ -194,13 +194,13 @@ export function JiloMovingCommodityCards() {
                   </div>
 
                   <div className="pt-3 border-t border-white/15 mt-3 space-y-1.5 text-[11px] font-sans">
-                    <div className="flex justify-between text-slate-300">
-                      <span>Packaging:</span>
-                      <span className="text-white truncate max-w-[170px]">{item.packaging}</span>
+                    <div className="flex justify-between gap-2 text-slate-300">
+                      <span className="shrink-0">Packaging:</span>
+                      <span className="text-white truncate max-w-[140px] sm:max-w-[170px] text-right">{item.packaging}</span>
                     </div>
-                    <div className="flex justify-between text-slate-300">
-                      <span>Target MOQ:</span>
-                      <span className="text-[#C17B58] font-bold">{item.moq}</span>
+                    <div className="flex justify-between gap-2 text-slate-300">
+                      <span className="shrink-0">Target MOQ:</span>
+                      <span className="text-[#C17B58] font-bold truncate max-w-[140px] sm:max-w-[170px] text-right">{item.moq}</span>
                     </div>
                   </div>
 

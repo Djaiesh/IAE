@@ -110,7 +110,7 @@ export function FeaturedProducts({
               </div>
 
               {/* Card Body */}
-              <div className="p-7 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="font-display text-xl sm:text-2xl text-white group-hover:text-[#C17B58] transition-colors mb-2">
                     {product.name}

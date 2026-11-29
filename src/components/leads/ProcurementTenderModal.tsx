@@ -174,24 +174,24 @@ export function ProcurementTenderModal({
       />
 
       {/* Modal Surface */}
-      <div className="relative z-10 w-full max-w-2xl bg-[#0E333C] border border-white/20 rounded-3xl sm:rounded-4xl shadow-2xl p-6 sm:p-8 overflow-hidden my-8">
+      <div className="relative z-10 w-full max-w-2xl bg-[#0E333C] border border-white/20 rounded-3xl sm:rounded-4xl shadow-2xl p-5 sm:p-8 overflow-hidden my-8">
         {/* Ambient Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gradient-to-b from-[#C17B58]/20 to-transparent blur-2xl pointer-events-none" />
 
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C17B58]/10 border border-[#C17B58]/25 text-[#C17B58] text-xs font-semibold tracking-wider uppercase mb-2.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            Official B2B Procurement Tender
+        <div className="mb-6 pr-12 sm:pr-14">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-2xl sm:rounded-full bg-[#C17B58]/10 border border-[#C17B58]/25 text-[#C17B58] text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-2.5 leading-snug">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>Official B2B Procurement Tender</span>
           </div>
           <h3 className="font-display text-2xl sm:text-3xl text-white font-medium">
             Request Certified Export Quotation
@@ -202,7 +202,7 @@ export function ProcurementTenderModal({
 
           {/* Active Pre-Filled Category Badge */}
           {preFill?.category && (
-            <div className="flex items-center gap-2 mt-3">
+            <div className="flex flex-wrap items-center gap-2 mt-3">
               <span className="text-[10px] font-sans uppercase font-bold tracking-wider px-3 py-1 rounded-full bg-[#C17B58]/15 text-[#C17B58] border border-[#C17B58]/30">
                 Category: {preFill.category}
               </span>
