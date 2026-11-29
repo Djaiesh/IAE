@@ -11,9 +11,12 @@ export function EntryLoader() {
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasStartedRef = useRef(false);
+  const dismissedRef = useRef(false);
+  const unmountTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const dismissLoader = useCallback(() => {
-    if (fadingOut) return;
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
     setFadingOut(true);
 
     try {
@@ -21,10 +24,17 @@ export function EntryLoader() {
       window.dispatchEvent(new CustomEvent("jilo_intro_complete"));
     } catch {}
 
-    setTimeout(() => {
+    if (unmountTimerRef.current) clearTimeout(unmountTimerRef.current);
+    unmountTimerRef.current = setTimeout(() => {
       setVisible(false);
-    }, 700);
-  }, [fadingOut]);
+    }, 650);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (unmountTimerRef.current) clearTimeout(unmountTimerRef.current);
+    };
+  }, []);
 
   // Determine horizontal vs vertical entry video immediately upon client mount
   useEffect(() => {
@@ -38,7 +48,15 @@ export function EntryLoader() {
         ? "/video/entry_video_vertical.mp4"
         : "/video/entry_video_horizontal.mp4"
     );
-  }, []);
+
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        dismissLoader();
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, [dismissLoader]);
 
   // Callback ref to guarantee muted, playsInline and properties before any load starts
   const attachVideoRef = useCallback((node: HTMLVideoElement | null) => {
@@ -57,10 +75,26 @@ export function EntryLoader() {
   // Trigger playback as soon as video element is ready
   const startPlayback = useCallback(() => {
     const video = videoRef.current;
-    if (!video || hasStartedRef.current) return;
+    if (!video || dismissedRef.current) return;
 
     video.muted = true;
     video.defaultMuted = true;
+
+    // If restored from cache at the end position, rewind to 0 so it plays once cleanly
+    if (video.ended && !hasStartedRef.current) {
+      try {
+        video.currentTime = 0;
+      } catch {}
+    }
+
+    if (!video.paused && video.currentTime > 0) {
+      hasStartedRef.current = true;
+      setIsPlaying(true);
+      setAutoplayBlocked(false);
+      return;
+    }
+
+    if (hasStartedRef.current && !video.paused) return;
 
     const playPromise = video.play();
     if (playPromise !== undefined) {
@@ -77,9 +111,9 @@ export function EntryLoader() {
     }
   }, []);
 
-  // Buffering gate & seamless zero-stutter playback
+  // Buffering gate, end-frame detection & stall watchdog
   useEffect(() => {
-    if (!videoSrc) return;
+    if (!videoSrc || dismissedRef.current) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -97,7 +131,28 @@ export function EntryLoader() {
       setAutoplayBlocked(false);
     };
 
-    // If browser already buffered the video data
+    const onTimeUpdate = () => {
+      if (dismissedRef.current) return;
+      if (video.currentTime > 0) {
+        hasStartedRef.current = true;
+        setIsPlaying(true);
+        setAutoplayBlocked(false);
+      }
+      if (
+        video.ended ||
+        (Number.isFinite(video.duration) &&
+          video.duration > 0 &&
+          video.currentTime >= video.duration - 0.18)
+      ) {
+        dismissLoader();
+      }
+    };
+
+    const onEnded = () => {
+      dismissLoader();
+    };
+
+    // If browser already buffered the video data (e.g. from cache)
     if (video.readyState >= 2) {
       startPlayback();
     } else {
@@ -106,19 +161,53 @@ export function EntryLoader() {
     }
 
     video.addEventListener("playing", onPlaying);
+    video.addEventListener("timeupdate", onTimeUpdate);
+    video.addEventListener("ended", onEnded);
 
-    // Fallback safety timeout (9s) so site is never blocked indefinitely
+    // Watchdog: if video stalls mid-playback, never starts within 4s, or holds at end, dismiss cleanly
+    let lastTime = video.currentTime;
+    let stalledTicks = 0;
+    let unstartedTicks = 0;
+    const watchdog = setInterval(() => {
+      if (dismissedRef.current) return;
+      if (video.ended) {
+        dismissLoader();
+        return;
+      }
+      if (video.currentTime > lastTime + 0.01) {
+        lastTime = video.currentTime;
+        stalledTicks = 0;
+        unstartedTicks = 0;
+      } else if (hasStartedRef.current || video.currentTime > 0) {
+        stalledTicks += 1;
+        // If playback stalled for >2s after starting, fade into home page
+        if (stalledTicks >= 4) {
+          dismissLoader();
+        }
+      } else {
+        unstartedTicks += 1;
+        // Retry play once at 1.5s if ready; if still stuck at 0 after 4.5s, dismiss into home page
+        if (unstartedTicks === 3 && video.readyState >= 2) {
+          startPlayback();
+        } else if (unstartedTicks >= 9) {
+          dismissLoader();
+        }
+      }
+    }, 500);
+
+    // Hard safety timeout (10.5s) so site is never blocked indefinitely
     const safetyTimer = setTimeout(() => {
       dismissLoader();
-    }, 9000);
+    }, 10500);
 
     return () => {
       clearTimeout(safetyTimer);
-      if (video) {
-        video.removeEventListener("canplay", onCanPlay);
-        video.removeEventListener("loadeddata", onCanPlay);
-        video.removeEventListener("playing", onPlaying);
-      }
+      clearInterval(watchdog);
+      video.removeEventListener("canplay", onCanPlay);
+      video.removeEventListener("loadeddata", onCanPlay);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      video.removeEventListener("ended", onEnded);
     };
   }, [videoSrc, startPlayback, dismissLoader]);
 

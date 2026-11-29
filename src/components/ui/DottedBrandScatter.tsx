@@ -40,14 +40,28 @@ export function DottedBrandScatter({
     if (!canvas || !container) return;
 
     const width = container.clientWidth;
+    if (!width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Calculate responsive font size to span width with ideal proportions
-    let fontSize = Math.round((width * dpr) / (text.length * 0.72));
-    fontSize = Math.max(36 * dpr, Math.min(130 * dpr, fontSize));
+    const fontFamily = "'Oxanium', 'Space Grotesk', -apple-system, sans-serif";
+    const offscreen = document.createElement("canvas");
+    const octx = offscreen.getContext("2d", { willReadFrequently: true });
+    if (!octx) return;
 
-    // Tight canvas height matching the text bounding box (removes empty vertical void)
-    const cssHeight = Math.round((fontSize / dpr) * 0.95);
+    // Calculate responsive font size & verify rendered text width fits container cleanly
+    let fontSize = Math.round((width * dpr) / (text.length * 0.68));
+    fontSize = Math.max(12 * dpr, Math.min(130 * dpr, fontSize));
+
+    octx.font = `900 ${fontSize}px ${fontFamily}`;
+    const maxTargetWidth = Math.max(80, width - 16) * dpr;
+    const measuredWidth = octx.measureText(text).width;
+    if (measuredWidth > maxTargetWidth && measuredWidth > 0) {
+      fontSize = Math.max(10 * dpr, Math.floor(fontSize * (maxTargetWidth / measuredWidth)));
+    }
+
+    const fontCssSize = fontSize / dpr;
+    // Tight canvas height matching the text bounding box (generous enough on small screens)
+    const cssHeight = Math.max(28, Math.round(fontCssSize * 1.18));
     const canvasHeight = Math.round(cssHeight * dpr);
 
     canvas.width = Math.round(width * dpr);
@@ -55,17 +69,14 @@ export function DottedBrandScatter({
     canvas.style.width = `${width}px`;
     canvas.style.height = `${cssHeight}px`;
 
-    // Offscreen canvas to rasterize text
-    const offscreen = document.createElement("canvas");
+    // Resize offscreen canvas, then set text styles (resizing resets canvas context state)
     offscreen.width = Math.round(width * dpr);
     offscreen.height = canvasHeight;
-    const octx = offscreen.getContext("2d", { willReadFrequently: true });
-    if (!octx) return;
 
     octx.fillStyle = "#ffffff";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
-    octx.font = `900 ${fontSize}px 'Oxanium', 'Space Grotesk', -apple-system, sans-serif`;
+    octx.font = `900 ${fontSize}px ${fontFamily}`;
 
     const textX = (width * dpr) / 2;
     const textY = canvasHeight / 2;
@@ -75,8 +86,10 @@ export function DottedBrandScatter({
     const imgData = octx.getImageData(0, 0, offscreen.width, offscreen.height);
     const data = imgData.data;
 
-    // Sampling step (smaller = denser matrix)
-    const step = Math.max(4, Math.round(5 * dpr));
+    // Sampling step & dot size scale proportionally so small mobile text stays razor-sharp
+    const cssStep = Math.max(1.8, Math.min(5, fontCssSize * 0.08));
+    const step = Math.max(2, Math.round(cssStep * dpr));
+    const sizeScale = Math.max(0.58, Math.min(1, fontCssSize / 48));
     const newParticles: Particle[] = [];
 
     for (let y = 0; y < offscreen.height; y += step) {
@@ -84,7 +97,7 @@ export function DottedBrandScatter({
         const index = (y * offscreen.width + x) * 4;
         const alpha = data[index + 3];
 
-        if (alpha > 120) {
+        if (alpha > 110) {
           // Normalize to CSS display coordinates
           const cssX = x / dpr;
           const cssY = y / dpr;
@@ -96,8 +109,8 @@ export function DottedBrandScatter({
             y: cssY,
             vx: 0,
             vy: 0,
-            radius: (alpha / 255) * 1.35 + 0.35,
-            baseAlpha: Math.min(0.7, (alpha / 255) * 0.65 + 0.15),
+            radius: ((alpha / 255) * 1.35 + 0.35) * sizeScale,
+            baseAlpha: Math.min(0.75, (alpha / 255) * 0.68 + 0.16),
           });
         }
       }
@@ -110,8 +123,11 @@ export function DottedBrandScatter({
   useEffect(() => {
     generateParticles();
 
-    // Small delay to ensure web fonts have loaded
+    // Small delay & font-ready hook to ensure web fonts have loaded
     const fontTimer = setTimeout(generateParticles, 300);
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(generateParticles).catch(() => {});
+    }
 
     const handleResize = () => {
       generateParticles();
@@ -119,9 +135,16 @@ export function DottedBrandScatter({
 
     window.addEventListener("resize", handleResize);
 
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(containerRef.current);
+    }
+
     return () => {
       clearTimeout(fontTimer);
       window.removeEventListener("resize", handleResize);
+      observer?.disconnect();
     };
   }, [generateParticles]);
 
@@ -244,7 +267,7 @@ export function DottedBrandScatter({
       onTouchStart={handleTouchMove}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className={`relative w-full overflow-hidden select-none cursor-pointer py-1 touch-none ${className}`}
+      className={`relative w-full overflow-hidden select-none cursor-pointer py-1 touch-pan-y ${className}`}
       title="Hover or drag across letters to scatter dots"
     >
       <canvas
