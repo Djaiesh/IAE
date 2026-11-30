@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         name: SITE_CONFIG.name,
         legalName: SITE_CONFIG.fullLegalName,
         url: baseUrl,
-        logo: `${baseUrl}/new_logo.png`,
+        logo: `${baseUrl}/images/brand/atlanta-logo.jpg`,
         description:
           "Government of India DGFT IEC, GST, APEDA, Coconut Development Board, and MSME registered international exporter of single-origin spices, hydro-cooled fresh vegetables, coconut produce, and tropical fruits.",
         address: {
@@ -128,14 +128,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Preload Entry Videos so they are already cached before React mounts */}
         <link
           rel="preload"
-          href="/new_entry_video.mp4"
+          href="/video/entry/entry-horizontal.mp4"
           as="video"
           type="video/mp4"
           media="(min-width: 768px)"
         />
         <link
           rel="preload"
-          href="/video/entry_video_vertical.mp4"
+          href="/video/entry/entry-vertical.mp4"
           as="video"
           type="video/mp4"
           media="(max-width: 767px)"

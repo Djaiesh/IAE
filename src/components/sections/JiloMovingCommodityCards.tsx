@@ -85,7 +85,7 @@ const CARDS_DATA: CardCommodity[] = [
     grade: "Mundra & JNPT Direct Liners",
     spec: "Continuous Satellite GPS & Pulp Telemetry",
     packaging: "20ft FCL / 40ft High Cube CA Reefer",
-    image: "/images/jilo-container-port-sunset.jpg",
+    image: "/images/sections/jilo-container-port-sunset.jpg",
     moq: "Direct Port Gate Allocation",
   },
 ];

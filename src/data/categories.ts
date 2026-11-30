@@ -19,7 +19,7 @@ export const CATEGORIES: ProductCategory[] = [
     name: "Spices",
     shortTagline: "High-Curcumin & Essential Oil Rich",
     intro: "Hand-harvested and lab-calibrated whole and powdered spices sourced directly from fertile coastal and hillside belts, processed under stringent moisture and volatile oil standards.",
-    heroImage: "/images/luxury-spices-curcumin.jpg",
+    heroImage: "/images/sections/luxury-spices-curcumin.jpg",
     accent: "#B8976A", // Gold accent
     sortOrder: 1,
     active: true,
@@ -32,7 +32,7 @@ export const CATEGORIES: ProductCategory[] = [
     name: "Vegetables",
     shortTagline: "Hydro-Cooled & Controlled Atmosphere",
     intro: "Field-fresh vegetables graded within 4 hours of harvest, pre-cooled and packaged under modified atmosphere packaging (MAP) to preserve crispness and shelf life across long ocean transits.",
-    heroImage: "/images/luxury-fresh-produce.jpg",
+    heroImage: "/images/sections/luxury-fresh-produce.jpg",
     accent: "#1F7A8C", // Teal accent
     sortOrder: 2,
     active: true,
@@ -45,7 +45,7 @@ export const CATEGORIES: ProductCategory[] = [
     name: "Fruits",
     shortTagline: "Global-GAP Certified Orchards",
     intro: "Sun-ripened tropical and subtropical fruits packed with hot water immersion and ethylene-scrubbed sea containers ensuring optimal sugar-to-acid balance upon port arrival.",
-    heroImage: "/images/luxury-exotic-fruits.jpg",
+    heroImage: "/images/sections/luxury-exotic-fruits.jpg",
     accent: "#CFE8EF", // Foam accent
     sortOrder: 3,
     active: true,

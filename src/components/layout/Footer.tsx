@@ -67,7 +67,7 @@ export function Footer() {
                 style={{ backgroundColor: "#2d0710" }}
               >
                 <Image
-                  src="/new_logo.png"
+                  src="/images/brand/atlanta-logo.jpg"
                   alt="ATLANTA Logo"
                   fill
                   className="object-cover"

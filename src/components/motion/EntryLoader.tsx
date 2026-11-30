@@ -7,7 +7,7 @@ export function EntryLoader() {
   const [visible, setVisible] = useState(true);
   const [fadingOut, setFadingOut] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [videoSrc, setVideoSrc] = useState<string>("/new_entry_video.mp4");
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasStartedRef = useRef(false);
@@ -54,8 +54,8 @@ export function EntryLoader() {
 
     setVideoSrc(
       isMobile
-        ? "/video/entry_video_vertical.mp4"
-        : "/new_entry_video.mp4"
+        ? "/video/entry/entry-vertical.mp4"
+        : "/video/entry/entry-horizontal.mp4"
     );
 
     const handlePageShow = (e: PageTransitionEvent) => {

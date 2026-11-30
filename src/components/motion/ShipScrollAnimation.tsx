@@ -13,16 +13,16 @@ if (typeof window !== "undefined") {
 const DESKTOP_CONFIG = {
   totalFrames: 149,
   path: (idx: number) =>
-    `/horizontal_scroll_frames/frame-${String(idx).padStart(4, "0")}.webp`,
-  firstFrame: "/horizontal_scroll_frames/frame-0001.webp",
+    `/frames/horizontal/frame-${String(idx).padStart(4, "0")}.webp`,
+  firstFrame: "/frames/horizontal/frame-0001.webp",
 };
 
 // ── Mobile Configuration (Vertical / Portrait 9:16) ──
 const MOBILE_CONFIG = {
   totalFrames: 99,
   path: (idx: number) =>
-    `/Vertical_scroll_frames/frame-${String(idx).padStart(4, "0")}.webp`,
-  firstFrame: "/Vertical_scroll_frames/frame-0001.webp",
+    `/frames/vertical/frame-${String(idx).padStart(4, "0")}.webp`,
+  firstFrame: "/frames/vertical/frame-0001.webp",
 };
 
 interface ShipScrollAnimationProps {

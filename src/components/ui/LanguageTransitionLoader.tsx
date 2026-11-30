@@ -35,7 +35,7 @@ export function LanguageTransitionLoader({
           style={{ backgroundColor: "#2d0710" }}
         >
           <Image
-            src="/new_logo.png"
+            src="/images/brand/atlanta-logo.jpg"
             alt="ATLANTA Crest"
             fill
             className="object-cover"

@@ -89,11 +89,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const getCategoryVideo = (slug: string) => {
     switch (slug.toLowerCase()) {
       case "spices":
-        return "/video/pages/category-spices.mp4";
+        return "/video/categories/spices.mp4";
       case "vegetables":
-        return "/video/pages/category-vegetables.mp4";
+        return "/video/categories/vegetables.mp4";
       case "fruits":
-        return "/video/pages/category-fruits.mp4";
+        return "/video/categories/fruits.mp4";
       default:
         return "/video/pages/products.mp4";
     }

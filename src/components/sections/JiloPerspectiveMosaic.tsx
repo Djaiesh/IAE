@@ -28,7 +28,7 @@ const MOSAIC_TILES_ROW2: MosaicTile[] = [
   { id: "tile-9", image: "/images/products/guntur-red-chilli.jpg", title: "Guntur S17 Red Chilli", category: "Spices" },
   { id: "tile-10", image: "/images/products/g4-green-chilli.jpg", title: "Class AAA Green Chillies", category: "Vegetables" },
   { id: "tile-11", image: "/images/products/cavendish-green-banana.jpg", title: "Export Cavendish Bananas", category: "Fruits" },
-  { id: "tile-12", image: "/images/jilo-turmeric-sorting.jpg", title: "Optical Laser QC Scan", category: "Testing" },
+  { id: "tile-12", image: "/images/sections/jilo-turmeric-sorting.jpg", title: "Optical Laser QC Scan", category: "Testing" },
   { id: "tile-13", image: "/images/mosaic/mosaic-cardamom-cloves.jpg", title: "Malabar Cardamom & Cloves", category: "Spices" },
   { id: "tile-14", image: "/images/products/moringa-drumsticks.jpg", title: "Fresh Moringa Drumsticks", category: "Vegetables" },
 ];
@@ -38,9 +38,9 @@ const MOSAIC_TILES_ROW3: MosaicTile[] = [
   { id: "tile-16", image: "/images/mosaic/mosaic-brix-moisture-qc.jpg", title: "Digital Brix & Moisture QC", category: "Testing" },
   { id: "tile-17", image: "/images/mosaic/mosaic-nutmeg-ginger-spice.jpg", title: "Whole Ginger, Nutmeg & Saffron", category: "Spices" },
   { id: "tile-18", image: "/images/mosaic/mosaic-fresh-veggies-assorted.jpg", title: "Hydro-Cooled Greens & Corn", category: "Vegetables" },
-  { id: "tile-19", image: "/images/luxury-exotic-fruits.jpg", title: "Tropical Orchard Selection", category: "Fruits" },
+  { id: "tile-19", image: "/images/sections/luxury-exotic-fruits.jpg", title: "Tropical Orchard Selection", category: "Fruits" },
   { id: "tile-20", image: "/images/mosaic/mosaic-cumin-coriander.jpg", title: "Cumin & Coriander Seeds", category: "Spices" },
-  { id: "tile-21", image: "/images/luxury-fresh-produce.jpg", title: "Assorted Farm-Fresh Harvest", category: "Vegetables" },
+  { id: "tile-21", image: "/images/sections/luxury-fresh-produce.jpg", title: "Assorted Farm-Fresh Harvest", category: "Vegetables" },
 ];
 
 export function JiloPerspectiveMosaic() {
