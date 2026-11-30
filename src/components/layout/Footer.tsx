@@ -71,7 +71,7 @@ export function Footer() {
                   alt="ATLANTA Logo"
                   fill
                   className="object-cover"
-                  style={{ transform: "scale(1.85) translateY(7%)" }}
+                  style={{ objectPosition: "52% 48%" }}
                   sizes="48px"
                 />
               </div>

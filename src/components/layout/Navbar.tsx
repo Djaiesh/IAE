@@ -71,7 +71,7 @@ export function Navbar() {
                     alt="ATLANTA Logo"
                     fill
                     className="object-cover"
-                    style={{ transform: "scale(1.85) translateY(7%)" }}
+                    style={{ objectPosition: "52% 48%" }}
                     sizes="40px"
                     priority
                   />
@@ -176,7 +176,7 @@ export function Navbar() {
                   alt="ATLANTA Logo"
                   fill
                   className="object-cover"
-                  style={{ transform: "scale(1.85) translateY(7%)" }}
+                  style={{ objectPosition: "52% 48%" }}
                   sizes="36px"
                 />
               </div>
